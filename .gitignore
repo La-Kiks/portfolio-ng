@@ -60,9 +60,9 @@ $RECYCLE.BIN/
 # ============================================================
 # LOCAL AI / WORKING NOTES (not published)
 # ============================================================
-CLAUDE.md
 docs/superpowers/
 .superpowers/
-.claude/
+.claude/*
+!.claude/skills/
 design/
 TODO.md
