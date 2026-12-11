@@ -1,0 +1,331 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-11T17:23:15.484Z",
+  "title": "Design System: Kilian Audroin Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "accent": {
+        "role": "primary",
+        "displayName": "Sunlight",
+        "canonical": "#ffd84d",
+        "tonalRamp": [
+          "oklch(18% 0.040 92)",
+          "oklch(30% 0.064 92)",
+          "oklch(42% 0.088 92)",
+          "oklch(54% 0.112 92)",
+          "oklch(66% 0.136 92)",
+          "oklch(78% 0.160 92)",
+          "oklch(88% 0.160 92)",
+          "oklch(95% 0.064 92)"
+        ]
+      },
+      "page": {
+        "role": "primary",
+        "displayName": "Sunlight Page",
+        "canonical": "#ffd966",
+        "tonalRamp": [
+          "oklch(18% 0.035 91)",
+          "oklch(30% 0.056 91)",
+          "oklch(42% 0.077 91)",
+          "oklch(54% 0.098 91)",
+          "oklch(66% 0.119 91)",
+          "oklch(78% 0.140 91)",
+          "oklch(88% 0.140 91)",
+          "oklch(95% 0.056 91)"
+        ]
+      },
+      "sun-high": {
+        "role": "primary",
+        "displayName": "Sunlight Field, top",
+        "canonical": "#ffe88f",
+        "tonalRamp": [
+          "oklch(18% 0.030 95)",
+          "oklch(30% 0.048 95)",
+          "oklch(42% 0.066 95)",
+          "oklch(54% 0.084 95)",
+          "oklch(66% 0.102 95)",
+          "oklch(78% 0.120 95)",
+          "oklch(88% 0.120 95)",
+          "oklch(95% 0.048 95)"
+        ]
+      },
+      "sun-mid": {
+        "role": "primary",
+        "displayName": "Sunlight Field, middle",
+        "canonical": "#ffd23f",
+        "tonalRamp": [
+          "oklch(18% 0.043 90)",
+          "oklch(30% 0.068 90)",
+          "oklch(42% 0.094 90)",
+          "oklch(54% 0.119 90)",
+          "oklch(66% 0.145 90)",
+          "oklch(78% 0.170 90)",
+          "oklch(88% 0.170 90)",
+          "oklch(95% 0.068 90)"
+        ]
+      },
+      "sun-low": {
+        "role": "primary",
+        "displayName": "Sunlight Field, bottom",
+        "canonical": "#ffc21f",
+        "tonalRamp": [
+          "oklch(18% 0.043 84)",
+          "oklch(30% 0.068 84)",
+          "oklch(42% 0.094 84)",
+          "oklch(54% 0.119 84)",
+          "oklch(66% 0.145 84)",
+          "oklch(78% 0.170 84)",
+          "oklch(88% 0.170 84)",
+          "oklch(95% 0.068 84)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#1a1712",
+        "tonalRamp": [
+          "oklch(18% 0.005 85)",
+          "oklch(30% 0.008 85)",
+          "oklch(42% 0.011 85)",
+          "oklch(54% 0.014 85)",
+          "oklch(66% 0.017 85)",
+          "oklch(78% 0.020 85)",
+          "oklch(88% 0.020 85)",
+          "oklch(95% 0.008 85)"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "canonical": "#453c2b",
+        "tonalRamp": [
+          "oklch(18% 0.010 85)",
+          "oklch(30% 0.016 85)",
+          "oklch(42% 0.022 85)",
+          "oklch(54% 0.028 85)",
+          "oklch(66% 0.034 85)",
+          "oklch(78% 0.040 85)",
+          "oklch(88% 0.040 85)",
+          "oklch(95% 0.016 85)"
+        ]
+      },
+      "solid": {
+        "role": "neutral",
+        "displayName": "Solid Pane",
+        "canonical": "#fff3c7",
+        "tonalRamp": [
+          "oklch(18% 0.015 95)",
+          "oklch(30% 0.024 95)",
+          "oklch(42% 0.033 95)",
+          "oklch(54% 0.042 95)",
+          "oklch(66% 0.051 95)",
+          "oklch(78% 0.060 95)",
+          "oklch(88% 0.060 95)",
+          "oklch(95% 0.024 95)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The landing title only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Project page titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Project cards and the gallery heading."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "The landing description."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Long text."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Chips."
+      }
+    },
+    "shadows": [
+      {
+        "name": "drop",
+        "value": "0 1rem 2rem -0.6rem rgb(120 80 0 / 0.45)",
+        "purpose": "Under every tile on yellow."
+      },
+      {
+        "name": "media-drop",
+        "value": "0 0.6rem 1.6rem -0.5rem rgb(0 0 0 / 0.45)",
+        "purpose": "Under tinted glass."
+      },
+      {
+        "name": "rim",
+        "value": "inset 1.5px 1.5px 1px -0.5px rgb(255 255 255 / 0.9), inset -1.5px -1.5px 1px -0.5px rgb(255 255 255 / 0.5)",
+        "purpose": "Lit edge of small pieces."
+      },
+      {
+        "name": "inner-glow",
+        "value": "inset 0 0 1.2rem rgb(255 255 255 / 0.45), inset 0 -1.5rem 2rem -1.5rem rgb(160 100 0 / 0.25)",
+        "purpose": "Inside clear glass."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-glass",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Hover scaling (250ms) and the pill unfolding (400ms)."
+      },
+      {
+        "name": "ease-entrance",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Landing entrance slides: 700ms on tablet, 900ms on desktop."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "tablet",
+        "value": "600px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "desktop",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main action: opens a project or the CV.",
+      "html": "<button class=\"ds-btn-primary\">Voir le projet <svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 12 12 4M6 4h6v6\"/></svg></button>",
+      "css": ".ds-btn-primary { font-family: var(--font-family-primary); display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.75rem 1.375rem; border: 0; border-radius: 999px; font-size: 1rem; font-weight: 700; white-space: nowrap; cursor: pointer; transition: transform 250ms var(--ease-glass); background: var(--color-ink); color: var(--color-accent); box-shadow: inset 1.5px 1.5px 1px -0.5px rgb(255 255 255 / 0.45), inset -1.5px -1.5px 1px -0.5px rgb(255 255 255 / 0.25), 0 0.3rem 0.8rem -0.2rem rgb(60 40 0 / 0.4); } .ds-btn-primary:hover { transform: scale(1.03); } .ds-btn-primary:active { transform: scale(0.98); } .ds-btn-primary:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; } @media (prefers-reduced-motion: reduce) { .ds-btn-primary, .ds-btn-primary:hover, .ds-btn-primary:active { transform: none; transition: none; } }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Second action beside a primary one.",
+      "html": "<button class=\"ds-btn-secondary\">Voir le code <svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 12 12 4M6 4h6v6\"/></svg></button>",
+      "css": ".ds-btn-secondary { font-family: var(--font-family-primary); display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.75rem 1.375rem; border: 0; border-radius: 999px; font-size: 1rem; font-weight: 700; white-space: nowrap; cursor: pointer; transition: transform 250ms var(--ease-glass); color: var(--color-ink); background-color: rgb(255 255 255 / 0.4); box-shadow: var(--shadow-rim), 0 0.25rem 0.7rem -0.2rem rgb(60 40 0 / 0.35); } .ds-btn-secondary:hover { transform: scale(1.03); } .ds-btn-secondary:active { transform: scale(0.98); } .ds-btn-secondary:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; } @media (prefers-reduced-motion: reduce) { .ds-btn-secondary, .ds-btn-secondary:hover, .ds-btn-secondary:active { transform: none; transition: none; } }"
+    },
+    {
+      "name": "Carousel Arrow",
+      "kind": "button",
+      "refersTo": "carousel-arrow",
+      "description": "Moves between projects.",
+      "html": "<button class=\"ds-arrow\" aria-label=\"Projet suivant\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2 8h12M9 3l5 5-5 5\"/></svg></button>",
+      "css": ".ds-arrow { display: flex; align-items: center; justify-content: center; width: 2.875rem; height: 2.875rem; padding: 0; border: 0; border-radius: 50%; color: var(--color-ink); cursor: pointer; background-color: rgb(255 255 255 / 0.4); box-shadow: var(--shadow-rim), 0 0.25rem 0.7rem -0.2rem rgb(60 40 0 / 0.35); transition: background-color 150ms ease; } .ds-arrow:hover, .ds-arrow:active { background-color: rgb(255 255 255 / 0.75); } .ds-arrow:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; } @media (prefers-reduced-motion: reduce) { .ds-arrow { transition: none; } }"
+    },
+    {
+      "name": "Reel Button",
+      "kind": "button",
+      "refersTo": "reel-button",
+      "description": "Pause or sound, over a mobile video.",
+      "html": "<button class=\"ds-reel\" aria-label=\"Pause\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M3 2h4v12H3zM9 2h4v12H9z\"/></svg></button>",
+      "css": ".ds-reel { position: relative; color: var(--color-ink); background: linear-gradient(160deg, rgb(255 234 150 / 0.95), rgb(255 217 92 / 0.94)); box-shadow: 0 0.6rem 1.6rem -0.5rem rgb(0 0 0 / 0.45); backdrop-filter: blur(12px) saturate(170%); display: grid; place-items: center; width: 2.875rem; height: 2.875rem; padding: 0; border: 0; border-radius: 50%; cursor: pointer; } .ds-reel::after { content: ''; position: absolute; inset: 0; padding: 1.5px; border-radius: inherit; background: linear-gradient(135deg, white, rgb(255 255 255 / 0.5) 30%, rgb(255 255 255 / 0.3) 65%, white); mask: linear-gradient(black 0 0) content-box exclude, linear-gradient(black 0 0); pointer-events: none; } .ds-reel:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; }"
+    },
+    {
+      "name": "Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Names a technology.",
+      "html": "<span class=\"ds-chip\">Angular</span>",
+      "css": ".ds-chip { font-family: var(--font-family-primary); display: inline-block; padding: 0.2rem 0.75rem; background-color: rgb(255 255 255 / 0.5); border-radius: 999px; color: var(--color-ink); font-size: 0.875rem; font-weight: 600; }"
+    },
+    {
+      "name": "Navigation Bar",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Name on the left, pages on the right.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-name\" href=\"#\">Kilian Audroin</a><div class=\"ds-nav-items\"><span class=\"ds-nav-current\" aria-current=\"page\">Accueil</span><button class=\"ds-nav-link\">À propos</button><button class=\"ds-nav-main\">Projets</button></div></nav>",
+      "css": ".ds-nav { position: relative; color: var(--color-ink); background: linear-gradient(150deg, rgb(255 255 255 / 0.34), rgb(255 255 255 / 0.06) 45%, rgb(255 255 255 / 0.2)); border-radius: var(--radius-tile); box-shadow: inset 0 0 1.2rem rgb(255 255 255 / 0.45), inset 0 -1.5rem 2rem -1.5rem rgb(160 100 0 / 0.25), var(--shadow-drop); backdrop-filter: blur(3px) brightness(1.04); font-family: var(--font-family-primary); display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.625rem 0.75rem 0.625rem 1.5rem; } .ds-nav::after { content: ''; position: absolute; inset: 0; padding: 1.5px; border-radius: inherit; background: linear-gradient(135deg, white, rgb(255 255 255 / 0.5) 30%, rgb(255 255 255 / 0.3) 65%, white); mask: linear-gradient(black 0 0) content-box exclude, linear-gradient(black 0 0); pointer-events: none; } .ds-nav-name { font-size: 1.625rem; font-weight: 800; letter-spacing: -0.03em; color: inherit; text-decoration: none; } .ds-nav-name:hover { text-decoration: underline; text-underline-offset: 0.15em; } .ds-nav-items { display: flex; align-items: center; gap: 0.625rem; } .ds-nav-current { padding: 0.75rem 1.125rem; font-weight: 700; text-decoration: underline; text-underline-offset: 0.25em; } .ds-nav-link { padding: 0.75rem 1.125rem; border: 0; border-radius: 999px; background: none; color: var(--color-ink); font: inherit; font-weight: 500; cursor: pointer; } .ds-nav-link:hover, .ds-nav-link:active { background-color: rgb(255 255 255 / 0.35); } .ds-nav-main { font-family: var(--font-family-primary); display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.75rem 1.375rem; border: 0; border-radius: 999px; font-size: 1rem; font-weight: 700; white-space: nowrap; cursor: pointer; transition: transform 250ms var(--ease-glass); padding: 0.75rem 1.25rem; background: var(--color-ink); color: var(--color-accent); box-shadow: inset 1.5px 1.5px 1px -0.5px rgb(255 255 255 / 0.45), inset -1.5px -1.5px 1px -0.5px rgb(255 255 255 / 0.25), 0 0.3rem 0.8rem -0.2rem rgb(60 40 0 / 0.4); } .ds-nav-main:hover { transform: scale(1.03); } .ds-nav-main:active { transform: scale(0.98); } .ds-nav-main:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; } @media (prefers-reduced-motion: reduce) { .ds-nav-main, .ds-nav-main:hover, .ds-nav-main:active { transform: none; transition: none; } } .ds-nav-name:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; } .ds-nav-link:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; }"
+    },
+    {
+      "name": "Glass Tile",
+      "kind": "card",
+      "refersTo": "tile",
+      "description": "The base pane for content on yellow.",
+      "html": "<section class=\"ds-tile\"><h2 class=\"ds-tile-title\">Contexte</h2><p class=\"ds-tile-text\">Site d'inscription d'une compétition sportive par équipes de deux.</p></section>",
+      "css": ".ds-tile { position: relative; color: var(--color-ink); background: linear-gradient(150deg, rgb(255 255 255 / 0.34), rgb(255 255 255 / 0.06) 45%, rgb(255 255 255 / 0.2)); border-radius: var(--radius-tile); box-shadow: inset 0 0 1.2rem rgb(255 255 255 / 0.45), inset 0 -1.5rem 2rem -1.5rem rgb(160 100 0 / 0.25), var(--shadow-drop); backdrop-filter: blur(3px) brightness(1.04); font-family: var(--font-family-primary); padding: 1.5rem; } .ds-tile::after { content: ''; position: absolute; inset: 0; padding: 1.5px; border-radius: inherit; background: linear-gradient(135deg, white, rgb(255 255 255 / 0.5) 30%, rgb(255 255 255 / 0.3) 65%, white); mask: linear-gradient(black 0 0) content-box exclude, linear-gradient(black 0 0); pointer-events: none; } .ds-tile-title { margin: 0 0 0.75rem; font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; } .ds-tile-text { margin: 0; line-height: 1.55; color: var(--color-ink-soft); } @supports not (backdrop-filter: blur(1px)) { .ds-tile { background: var(--color-solid); } } @media (prefers-reduced-transparency: reduce) { .ds-tile { background: var(--color-solid); backdrop-filter: none; } }"
+    },
+    {
+      "name": "Contact Tile",
+      "kind": "card",
+      "refersTo": "tile-ink",
+      "description": "The one ink pane, for email.",
+      "html": "<a class=\"ds-contact\" href=\"#\">Contact <svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 12 12 4M6 4h6v6\"/></svg></a>",
+      "css": ".ds-contact { font-family: var(--font-family-primary); position: relative; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 1.25rem 1.5rem; border-radius: var(--radius-tile); background: rgb(26 23 18 / 0.92); color: var(--color-accent); font-size: 1.125rem; font-weight: 700; text-decoration: none; box-shadow: var(--shadow-drop); transition: transform 250ms var(--ease-glass); } .ds-contact::after { content: ''; position: absolute; inset: 0; padding: 1.5px; border-radius: inherit; background: linear-gradient(135deg, white, rgb(255 255 255 / 0.5) 30%, rgb(255 255 255 / 0.3) 65%, white); mask: linear-gradient(black 0 0) content-box exclude, linear-gradient(black 0 0); pointer-events: none; opacity: 0.6; } .ds-contact:hover { transform: scale(1.02); } .ds-contact:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; } @media (prefers-reduced-motion: reduce) { .ds-contact, .ds-contact:hover, .ds-contact:active { transform: none; transition: none; } }"
+    },
+    {
+      "name": "Project Pill",
+      "kind": "custom",
+      "description": "Tinted glass caption over a mobile project video, shown folded.",
+      "html": "<div class=\"ds-pill\"><div class=\"ds-pill-text\"><h2 class=\"ds-pill-title\"><button class=\"ds-pill-toggle\" aria-expanded=\"false\">Sport Challenge Police 54</button></h2><p class=\"ds-pill-sum\">Inscription en duo à une compétition type Hyrox</p></div><a class=\"ds-pill-go\" href=\"#\" aria-label=\"Voir le projet\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 12 12 4M6 4h6v6\"/></svg></a></div>",
+      "css": ".ds-pill { position: relative; color: var(--color-ink); background: linear-gradient(160deg, rgb(255 234 150 / 0.95), rgb(255 217 92 / 0.94)); box-shadow: 0 0.6rem 1.6rem -0.5rem rgb(0 0 0 / 0.45); backdrop-filter: blur(12px) saturate(170%); font-family: var(--font-family-primary); display: flex; align-items: center; gap: 0.75rem; padding: 0.5rem; border-radius: 2rem; } .ds-pill::after { content: ''; position: absolute; inset: 0; padding: 1.5px; border-radius: inherit; background: linear-gradient(135deg, white, rgb(255 255 255 / 0.5) 30%, rgb(255 255 255 / 0.3) 65%, white); mask: linear-gradient(black 0 0) content-box exclude, linear-gradient(black 0 0); pointer-events: none; } .ds-pill-text { position: relative; flex: 1; min-width: 0; padding: 0.25rem 0 0.25rem 0.875rem; } .ds-pill-title { margin: 0; font-size: 1.1875rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; } .ds-pill-toggle { padding: 0; border: 0; background: none; font: inherit; letter-spacing: inherit; text-align: left; color: inherit; cursor: pointer; } .ds-pill-toggle::after { content: ''; position: absolute; inset: 0; } .ds-pill-toggle:focus-visible { outline: none; } .ds-pill-toggle:focus-visible::after { border-radius: 1.5rem; outline: 2px solid var(--color-ink); } .ds-pill-sum { margin: 0.1875rem 0 0; overflow: hidden; font-size: 0.875rem; text-overflow: ellipsis; white-space: nowrap; color: var(--color-ink-soft); } .ds-pill-go { flex: none; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: var(--color-ink); color: var(--color-accent); box-shadow: inset 1.5px 1.5px 1px -0.5px rgb(255 255 255 / 0.45), inset -1.5px -1.5px 1px -0.5px rgb(255 255 255 / 0.25), 0 0.3rem 0.8rem -0.2rem rgb(60 40 0 / 0.4); transition: transform 250ms var(--ease-glass); } .ds-pill-go:hover { transform: scale(1.03); } .ds-pill-go:active { transform: scale(0.98); } .ds-pill-go:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; } @media (prefers-reduced-motion: reduce) { .ds-pill-go, .ds-pill-go:hover, .ds-pill-go:active { transform: none; transition: none; } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Sunlit Pane",
+    "overview": "Clear glass on warm yellow light. The page is one uninterrupted field of sun, and every tile is a pane set into it: almost transparent, barely blurred, visible mainly by the light along its rim and the soft shadow below. The mood is bright, open and calm.\n\nThe color and movement come from the work. Project videos and photos are the only busy things on screen, so the interface around them stays quiet: one typeface, one hue, ink for text and for the next step.\n\nIt rejects four looks: the thick borders and hard offset shadows it replaced, dark tech glass with blue-purple glows, the flat white corporate CV, and the angular neon of esports branding. The coaching story is told in this same sunlit voice.",
+    "keyCharacteristics": [
+      "A plain yellow gradient with nothing behind the glass",
+      "Panes defined by rim light and soft amber shadow",
+      "Ink pills with yellow text for main actions",
+      "Heavy, tightly tracked Bricolage Grotesque headings",
+      "A bento grid from 600px up, full-screen media below"
+    ],
+    "rules": [
+      {
+        "name": "The Clear Air Rule",
+        "body": "Nothing sits behind the glass except the sunlight field or real project media. No blobs, shapes or patterns.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink Points Rule",
+        "body": "On yellow, an ink fill marks the next step: a primary button, the Contact tile, the play hint. If a second ink element on a tile isn't an action, it shouldn't be ink.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tight Heading Rule",
+        "body": "Tracking tightens as size grows: about -0.02em at 1.25rem, -0.03em from 1.5rem, -0.045em at display size. Body text is never tracked.",
+        "section": "typography"
+      },
+      {
+        "name": "The Two Panes Rule",
+        "body": "Clear glass on yellow, tinted glass over media. Clear glass over a picture makes text unreadable.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Unbroken Glass Rule",
+        "body": "Glass and its parents move by transform only. Animating opacity, filter, mask or clip-path on them cuts the blur off from the page behind.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do take colors, shadows and radii from `portfolio/src/tailwind.css`, surfaces from its `glass` utilities, and the Sunlight Field from `portfolio/src/styles.scss`.",
+      "Do keep text contrast at 4.5:1 or better, over every project video too.",
+      "Do give every motion a reduced-motion version, and every pane a solid fallback.",
+      "Do make icon buttons at least 44px wide, with a label.",
+      "Do use `cubic-bezier(0.16, 1, 0.3, 1)` for interface motion.",
+      "Do let project media be the only busy thing on screen."
+    ],
+    "donts": [
+      "Don't bring back solid borders or hard offset shadows.",
+      "Don't use dark backgrounds, blue-purple gradients, neon glows or floating color blobs.",
+      "Don't flatten it into a corporate CV: no white pages, grey cards or skill percentage bars.",
+      "Don't dress the coaching story in gamer style: no angular shapes, aggressive type or neon.",
+      "Don't put clear glass over a photo or video.",
+      "Don't fade glass in or out.",
+      "Don't add a second typeface or hue."
+    ]
+  }
+}
