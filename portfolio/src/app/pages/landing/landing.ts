@@ -6,12 +6,13 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { Loader } from '../../components/loader/loader';
 import { MobileFeed } from '../../components/mobile-feed/mobile-feed';
 import { BentoNavbar, NavItem } from '../../components/bentos/bento-navbar/bento-navbar';
 import { BentoCarousel } from '../../components/bentos/bento-carousel/bento-carousel';
 import { BentoTitle } from '../../components/bentos/bento-title/bento-title';
+import { MAIN_STACK } from '../../components/bentos/bento-title/main-stack';
 import { BentoDescription } from '../../components/bentos/bento-description/bento-description';
 import { BentoProfilePicture } from '../../components/bentos/bento-profile-picture/bento-profile-picture';
 import { BentoSocial } from '../../components/bentos/bento-social/bento-social';
@@ -39,6 +40,7 @@ function entranceDuration(): number {
 @Component({
   selector: 'app-landing',
   imports: [
+    RouterLink,
     Loader,
     BentoNavbar,
     BentoCarousel,
@@ -67,6 +69,8 @@ export class Landing {
     primary: true,
     action: () => this.router.navigate(['/about']),
   };
+
+  readonly stack = MAIN_STACK;
 
   readonly navItems: NavItem[] = [
     { id: 3, label: 'Accueil', current: true },

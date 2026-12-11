@@ -9,4 +9,5 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 })
 export class BentoTitle {
   readonly title = input('Title');
+  readonly stack = input<readonly string[]>([]);
 }

@@ -14,11 +14,12 @@
         <app-bento-profile-picture class="grid-profile" imageUrl="images/profile-pic-ki-small.webp"
             altText="Portrait de Kilian Audroin"></app-bento-profile-picture>
 
-        <app-bento-title class="grid-title-only" title="Web developer"></app-bento-title>
+        <app-bento-title class="grid-title-only" title="Développeur full-stack" [stack]="stack"></app-bento-title>
 
         <app-bento-description class="grid-description-only">
-            Développeur full-stack, j'accompagne vos projets web en <mark>Symfony/PHP</mark> ou
-            <mark>.NET/Angular</mark>. Curieux et exigeant, je livre un code fiable et évolutif.
+            Ancien coach esport, double champion de France.<br>
+            J'ai changé de jeu, pas d'état d'esprit.<br>
+            <a routerLink="/about" class="story-link">Découvrir mon parcours</a>
         </app-bento-description>
 
         <app-bento-carousel class="grid-carousel"></app-bento-carousel>

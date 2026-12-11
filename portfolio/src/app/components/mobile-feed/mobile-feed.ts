@@ -19,8 +19,9 @@ import { RouterLink } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { catchError, map, of } from 'rxjs';
 import { BentoNavbar, NavItem } from '../bentos/bento-navbar/bento-navbar';
-import { SOCIAL_LINKS, SocialLink, isExternalLink } from '../bentos/bento-social/social-links';
-import { ProjectService } from '../../services/projects/project';
+import { MAIN_STACK } from '../bentos/bento-title/main-stack';
+import { CV_LINK, SOCIAL_LINKS, SocialLink, isExternalLink } from '../bentos/bento-social/social-links';
+import { ProjectService, cardStack } from '../../services/projects/project';
 import { FeedPosition } from '../../services/feed-position/feed-position';
 import { ReelPlayer } from '../../services/reel-player/reel-player';
 import { ReelControls } from '../reel-controls/reel-controls';
@@ -32,6 +33,7 @@ interface FeedProject {
   slug: string;
   title: string;
   description: string;
+  stack: string[];
   poster: string;
   video: string;
 }
@@ -48,8 +50,8 @@ export class MobileFeed {
   readonly navItems = input<NavItem[]>([]);
 
   readonly introPhoto = INTRO_PHOTO;
-  readonly introDescription =
-    "Développeur full-stack, j'accompagne vos projets web en Symfony/PHP ou .NET/Angular. Curieux et exigeant, je livre un code fiable et évolutif.";
+  readonly stack = MAIN_STACK;
+  readonly cvLink = CV_LINK;
   readonly socialLinks = SOCIAL_LINKS;
 
   readonly loadError = signal(false);
@@ -62,6 +64,7 @@ export class MobileFeed {
             slug: project.slug,
             title: project.title,
             description: project.description,
+            stack: cardStack(project),
             poster: project.video.posterVertical,
             video: project.video.vertical,
           })),
@@ -146,6 +149,17 @@ export class MobileFeed {
   backToTop(): void {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.feed().nativeElement.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  }
+
+  /**
+   * Instant: scrolling past the reels would play each of them, with sound. Focus follows,
+   * or the next Tab would scroll back up to them.
+   */
+  goToContact(): void {
+    const contact = this.screens().at(-1)?.nativeElement;
+    if (!contact) return;
+    this.feed().nativeElement.scrollTo({ top: contact.offsetTop, behavior: 'auto' });
+    contact.querySelector<HTMLElement>('.contact-row')?.focus({ preventScroll: true });
   }
 
   private onIntersect(entries: IntersectionObserverEntry[]): void {

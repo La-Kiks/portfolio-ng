@@ -1,19 +1,24 @@
 .title-card {
   min-height: 23.75rem;
+  container-type: inline-size;
 }
 
 .title {
   margin: 0;
-  font-size: clamp(2.75rem, 7vw, 3.5rem);
+  /* Keeps the longest word, "Développeur", on one line */
+  font-size: min(3.5rem, 17.5cqi);
   font-weight: 800;
   line-height: 0.92;
   letter-spacing: -0.045em;
 }
 
-@media (min-width: 1024px) {
-  .title {
-    font-size: min(3.5rem, 3.9vw);
-  }
+.title-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin: 1.125rem 0 0;
+  padding: 0;
+  list-style: none;
 }
 
 /* Desktop that fits the viewport: the grid decides the height */

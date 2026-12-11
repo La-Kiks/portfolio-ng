@@ -137,6 +137,23 @@ describe('BentoCarousel', () => {
     expect(cta().getAttribute('href')).toBe('/projects/two');
   });
 
+  it("shows the current project's first four technologies", () => {
+    httpMock.expectOne('files/projects.json').flush([
+      { ...PROJECTS[0], stack: ['Angular', 'C#', 'EF Core', 'SQL Server', 'Docker'] },
+      PROJECTS[1],
+    ]);
+    fixture.detectChanges();
+    const chips = (): string[] =>
+      Array.from<Element>(fixture.nativeElement.querySelectorAll('.carousel-stack li')).map(
+        (chip) => chip.textContent?.trim() ?? '',
+      );
+    expect(chips()).toEqual(['Angular', 'C#', 'EF Core', 'SQL Server']);
+
+    component.nextProject();
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.carousel-stack')).toBeNull();
+  });
+
   it('keeps the image link out of the tab order', () => {
     flushProjects();
     const link: HTMLAnchorElement = fixture.nativeElement.querySelector('.carousel-media');

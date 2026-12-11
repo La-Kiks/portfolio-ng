@@ -113,7 +113,7 @@ describe('MobileFeed', () => {
     const fixture = await setup();
     const screens = el(fixture).querySelectorAll('.screen');
     expect(screens.length).toBe(4);
-    expect(screens[0].textContent).toContain('Web developer');
+    expect(screens[0].textContent).toContain('Développeur full-stack');
     expect(screens[1].textContent).toContain('Alpha');
     expect(screens[2].textContent).toContain('Beta');
     expect(screens[3].textContent).toContain('Travaillons ensemble');
@@ -134,6 +134,24 @@ describe('MobileFeed', () => {
     expect(rows[0].getAttribute('target')).toBeNull();
     expect(rows[1].getAttribute('target')).toBe('_blank');
     expect(rows[1].getAttribute('rel')).toBe('noopener noreferrer');
+  });
+
+  it('offers the CV and a jump to the contact screen on the intro', async () => {
+    const fixture = await setup();
+    const cv = el(fixture).querySelector('.intro-actions a') as HTMLAnchorElement;
+    expect(cv.getAttribute('href')).toBe('files/CV-Audroin-Kilian-2026-FR.pdf');
+    expect(cv.getAttribute('target')).toBe('_blank');
+
+    const contact = el(fixture).querySelector('.screen-contact') as HTMLElement;
+    Object.defineProperty(contact, 'offsetTop', { value: 2400 });
+    const scrollTo = vi.fn();
+    (el(fixture).querySelector('.feed') as HTMLElement).scrollTo = scrollTo;
+    const firstRow = contact.querySelector('.contact-row') as HTMLElement;
+    const focus = vi.spyOn(firstRow, 'focus');
+
+    (el(fixture).querySelector('.intro-actions button') as HTMLButtonElement).click();
+    expect(scrollTo).toHaveBeenCalledWith({ top: 2400, behavior: 'auto' });
+    expect(focus).toHaveBeenCalledWith({ preventScroll: true });
   });
 
   function soundToggle(fixture: { nativeElement: HTMLElement }, screen = 1): HTMLButtonElement {
@@ -547,7 +565,7 @@ describe('MobileFeed', () => {
     const fixture = await setup();
     const headings = el(fixture).querySelectorAll('h1');
     expect(headings.length).toBe(1);
-    expect(headings[0].textContent).toContain('Web developer');
+    expect(headings[0].textContent).toContain('Développeur full-stack');
   });
 
   it('unfolds a description on click and folds it on a second click', async () => {

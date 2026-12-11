@@ -11,10 +11,16 @@
     'social social';
 }
 
-.landing-grid mark {
-  background: none;
-  color: inherit;
+.story-link {
   font-weight: 700;
+  white-space: nowrap;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.story-link:hover {
+  text-decoration-thickness: 2px;
 }
 
 /* Desktop layout - max-width scales with the fluid root size (styles.scss) */
