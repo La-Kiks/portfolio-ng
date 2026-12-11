@@ -13,9 +13,9 @@ kilian-au.fr, www.kilian-au.fr {
 
 	redir /portfolio /portfolio/ 301
 
-	# Old URLs. 302 until the move is proven, then change to 301 (see deploy/README.md)
+	# Old URLs, moved permanently (browsers cache these)
 	@moved path /about /projects/* /images/* /files/*
-	redir @moved /portfolio{uri} 302
+	redir @moved /portfolio{uri} 301
 
 	# Crawlers only read these at the domain root
 	@rootfiles path /robots.txt /sitemap.xml /favicon.ico

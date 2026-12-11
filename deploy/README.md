@@ -59,7 +59,7 @@ These steps move the portfolio to `kilian-au.fr/portfolio/` behind Caddy.
    curl -sI https://kilian-au.fr/about
    ```
 
-   It must show a `302` to `/portfolio/about`, and the other sites on the server must still respond. If not, stop here and do not run the next step. The old container is still running behind Caddy, so fix the reload or restore the backup.
+   It must show a `301` to `/portfolio/about`, and the other sites on the server must still respond. If not, stop here and do not run the next step. The old container is still running behind Caddy, so fix the reload or restore the backup.
 
 7. Straight away, swap the container.
 
@@ -70,7 +70,7 @@ These steps move the portfolio to `kilian-au.fr/portfolio/` behind Caddy.
 8. Check on both `kilian-au.fr` and `www.kilian-au.fr`, including `http://` to `https://`:
    - `/` redirects to `/portfolio/`.
    - `/portfolio/`, `/portfolio/about` and a project page load with images and fonts.
-   - `/about` redirects with a 302.
+   - `/about` redirects with a 301.
    - `curl -sI https://kilian-au.fr/portfolio/` shows `no-cache, no-store, must-revalidate`.
    - `/robots.txt` and `/sitemap.xml` return 200.
 
@@ -83,10 +83,6 @@ docker tag portfolio:pre-subpath <image>
 docker compose up -d --no-build
 cp /etc/caddy/sites-available/kilian-au.pre-subpath /etc/caddy/sites-available/kilian-au && sudo systemctl reload caddy
 ```
-
-## After a few stable days
-
-Change `@moved` from 302 to 301 in `deploy/Caddyfile` and in `/etc/caddy/sites-available/kilian-au`, then reload Caddy.
 
 ## SaaS launch
 
