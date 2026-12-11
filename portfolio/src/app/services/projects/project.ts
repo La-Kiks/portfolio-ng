@@ -29,6 +29,13 @@ export interface Project {
   github?: string;
 }
 
+/** Technologies shown on a project's home page card; the project page lists them all. */
+const CARD_STACK_SIZE = 4;
+
+export function cardStack(project: Project): string[] {
+  return (project.stack ?? []).slice(0, CARD_STACK_SIZE);
+}
+
 @Injectable({
   providedIn: 'root',
 })

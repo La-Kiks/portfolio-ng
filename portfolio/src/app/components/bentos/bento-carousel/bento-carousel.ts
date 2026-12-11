@@ -10,12 +10,13 @@ import {
 } from '@angular/core';
 import { NgOptimizedImage } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { Project, ProjectService } from '../../../services/projects/project';
+import { Project, ProjectService, cardStack } from '../../../services/projects/project';
 
 export interface CarouselProject {
   id: string;
   title: string;
   description: string;
+  stack: string[];
   poster: string;
   video: string;
   route: string;
@@ -52,6 +53,7 @@ export class BentoCarousel implements OnInit {
             id: project.id,
             title: project.title,
             description: project.description,
+            stack: cardStack(project),
             poster: project.video.posterLandscape,
             video: project.video.landscapeLoop,
             route: `/projects/${project.slug}`,

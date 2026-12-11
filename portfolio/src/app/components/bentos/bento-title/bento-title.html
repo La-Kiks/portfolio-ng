@@ -1,3 +1,10 @@
 <section class="glass title-card w-full h-full p-6 md:p-8 flex flex-col justify-end">
     <h1 class="title">{{ title() }}</h1>
+    @if (stack().length) {
+    <ul class="title-stack" aria-label="Technologies">
+        @for (tech of stack(); track tech) {
+        <li class="glass-chip">{{ tech }}</li>
+        }
+    </ul>
+    }
 </section>

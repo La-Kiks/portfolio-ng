@@ -25,4 +25,14 @@ describe('BentoTitle', () => {
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('h1').textContent).toContain('Web developer');
   });
+
+  it('lists the stack in order, and nothing when there is none', () => {
+    const list = (): HTMLElement | null => fixture.nativeElement.querySelector('.title-stack');
+    expect(list()).toBeNull();
+
+    fixture.componentRef.setInput('stack', ['WinDev', 'Angular']);
+    fixture.detectChanges();
+    const chips = Array.from(list()?.querySelectorAll('li') ?? []);
+    expect(chips.map((chip) => chip.textContent)).toEqual(['WinDev', 'Angular']);
+  });
 });

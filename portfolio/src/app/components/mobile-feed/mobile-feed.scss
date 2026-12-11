@@ -44,10 +44,43 @@
   letter-spacing: -0.035em;
 }
 
+/* One line down to 360px */
+.intro-card .screen-title {
+  font-size: min(1.875rem, 7.3vw);
+}
+
 .intro-description {
-  margin: 0.5rem 0 0;
+  margin: 0.75rem 0 0;
   line-height: 1.4;
   color: var(--color-ink-soft);
+}
+
+.intro-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.intro-link {
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.intro-actions {
+  display: flex;
+  gap: 0.625rem;
+  margin-top: 1rem;
+
+  > * {
+    flex: 1;
+    padding-inline: 0.75rem;
+  }
 }
 
 /* Controls and pill, over the bottom of the reel */
@@ -155,6 +188,15 @@
   padding: 0.25rem 0.875rem 0;
   line-height: 1.4;
   color: var(--color-ink-soft);
+}
+
+.pill-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin: 0.75rem 0 0;
+  padding: 0 0.875rem;
+  list-style: none;
 }
 
 /* No growth on hover: the fold would clip it */

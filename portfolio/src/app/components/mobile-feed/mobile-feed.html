@@ -3,8 +3,21 @@
         <img [ngSrc]="introPhoto" fill priority alt="Portrait de Kilian Audroin" class="screen-photo" />
         <app-bento-navbar title="Kilian Audroin" [navItems]="navItems()" [overMedia]="true"></app-bento-navbar>
         <div class="glass-media intro-card">
-            <h1 class="screen-title">Web developer</h1>
-            <p class="intro-description">{{ introDescription }}</p>
+            <h1 class="screen-title">Développeur full-stack</h1>
+            <ul class="intro-stack" aria-label="Technologies">
+                @for (tech of stack; track tech) {
+                <li class="glass-chip">{{ tech }}</li>
+                }
+            </ul>
+            <p class="intro-description">
+                Ancien coach esport, double champion de France.
+                J'ai changé de jeu, pas d'état d'esprit.<br>
+                <a routerLink="/about" class="intro-link">Découvrir mon parcours</a>
+            </p>
+            <div class="intro-actions">
+                <button type="button" class="btn-primary" (click)="goToContact()">Me contacter</button>
+                <a class="btn-secondary" [href]="cvLink.url" target="_blank" rel="noopener noreferrer">{{ cvLink.label }}</a>
+            </div>
         </div>
     </section>
 
@@ -42,6 +55,13 @@
                 <div class="pill-more" [id]="'project-' + project.slug">
                     <div class="pill-more-inner">
                         <p class="pill-description">{{ project.description }}</p>
+                        @if (project.stack.length) {
+                        <ul class="pill-stack" aria-label="Technologies">
+                            @for (tech of project.stack; track tech) {
+                            <li class="glass-chip">{{ tech }}</li>
+                            }
+                        </ul>
+                        }
                         <a class="pill-link btn-primary" [routerLink]="['/projects', project.slug]">
                             Voir le projet <i class="fa-solid fa-arrow-right -rotate-45" aria-hidden="true"></i>
                         </a>
