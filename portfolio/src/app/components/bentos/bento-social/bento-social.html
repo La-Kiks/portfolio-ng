@@ -2,7 +2,7 @@
     @for (link of socialLinks(); track link.label; let first = $first) {
     <a [href]="link.url" [attr.target]="isExternal(link) ? '_blank' : null"
         [attr.rel]="isExternal(link) ? 'noopener noreferrer' : null" class="social-link"
-        [class.bento-card]="!first" [class.bento-card-ink]="first">
+        [class.glass]="!first" [class.glass-ink]="first">
         <span class="social-label">
             <i [ngClass]="link.icon" class="text-2xl" aria-hidden="true"></i>
             {{ link.label }}

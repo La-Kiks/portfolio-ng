@@ -13,10 +13,28 @@
 
 body {
   font-family: var(--font-family-primary);
-  background-color: var(--color-page);
   color: var(--color-ink);
   min-height: 100vh;
   min-height: 100dvh;
+}
+
+/* Under body::before, and what overscroll reveals */
+html {
+  background-color: var(--color-page);
+}
+
+/* A fixed layer: background-attachment: fixed does not work on iOS */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(160deg, #ffe88f, #ffd23f 55%, #ffc21f);
+}
+
+::selection {
+  background-color: var(--color-ink);
+  color: var(--color-accent);
 }
 
 a:focus-visible,
@@ -33,10 +51,8 @@ button:focus-visible {
 @keyframes bento-enter {
   from {
     transform: translate(var(--enter-x, 0), var(--enter-y, 0));
-    opacity: var(--enter-opacity, 1);
   }
   to {
     transform: none;
-    opacity: 1;
   }
 }

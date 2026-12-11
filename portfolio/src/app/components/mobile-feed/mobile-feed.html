@@ -1,14 +1,10 @@
 <main #feed class="feed">
     <section #screen class="screen" data-screen="0">
-        <app-bento-navbar class="intro-nav" title="Kilian Audroin" [navItems]="navItems()"></app-bento-navbar>
-        <div class="bento-frame screen-frame">
-            <img [ngSrc]="introPhoto" fill priority alt="Portrait de Kilian Audroin" class="screen-image" />
-        </div>
-        <div class="bento-card-ink screen-card">
+        <img [ngSrc]="introPhoto" fill priority alt="Portrait de Kilian Audroin" class="screen-photo" />
+        <app-bento-navbar title="Kilian Audroin" [navItems]="navItems()" [overMedia]="true"></app-bento-navbar>
+        <div class="glass-media intro-card">
             <h1 class="screen-title">Web developer</h1>
-            <button type="button" class="screen-description screen-description-light"
-                [class.open]="expandedScreen() === 0" [attr.aria-expanded]="expandedScreen() === 0"
-                (click)="toggleDescription(0)">{{ introDescription }}</button>
+            <p class="intro-description">{{ introDescription }}</p>
         </div>
     </section>
 
@@ -18,21 +14,40 @@
     </section>
     } @else {
     @for (project of projects(); track project.slug; let i = $index) {
-    <section #screen class="screen" [attr.data-screen]="i + 1">
-        <div class="bento-frame screen-frame">
-            <!-- Native controls (play/pause, seek, volume, fullscreen); muted is synced in code -->
-            <video #reel class="reel" controls playsinline loop [attr.preload]="reelPreload(i + 1)"
-                [poster]="project.poster" [src]="project.video"
-                (volumechange)="onVolumeChange($event)"></video>
-        </div>
-        <div class="bento-card screen-card">
-            <h2 class="screen-title">{{ project.title }}</h2>
-            <button type="button" class="screen-description" [class.open]="expandedScreen() === i + 1"
-                [attr.aria-expanded]="expandedScreen() === i + 1"
-                (click)="toggleDescription(i + 1)">{{ project.description }}</button>
-            <a class="project-link btn-secondary" [routerLink]="['/projects', project.slug]">
-                Voir le projet <i class="fa-solid fa-arrow-right -rotate-45" aria-hidden="true"></i>
-            </a>
+    <section #screen class="screen reel-stage" [attr.data-screen]="i + 1">
+        <div class="reel-backdrop" [style.background-image]="'url(' + project.poster + ')'"></div>
+        <!-- Tapping is a shortcut: the pause button below is the accessible route -->
+        <video #reel class="reel-video" playsinline loop [attr.preload]="reelPreload(i + 1)"
+            [poster]="project.poster" [src]="project.video" (click)="player.tapReel()"
+            (play)="player.onPlayState($event)" (pause)="player.onPlayState($event)"></video>
+
+        <div class="dock">
+            <app-reel-controls class="dock-controls" [active]="activeIndex() === i + 1"></app-reel-controls>
+
+            <div class="pill glass-media" [class.open]="expandedScreen() === i + 1">
+                <div class="pill-row">
+                    <div class="pill-text">
+                        <h2 class="pill-title">
+                            <button type="button" class="pill-toggle" [attr.aria-expanded]="expandedScreen() === i + 1"
+                                [attr.aria-controls]="'project-' + project.slug"
+                                (click)="toggleDescription(i + 1)">{{ project.title }}</button>
+                        </h2>
+                        <p class="pill-summary">{{ project.description }}</p>
+                    </div>
+                    <a class="pill-arrow btn-primary" [routerLink]="['/projects', project.slug]"
+                        [attr.aria-label]="'Voir le projet ' + project.title">
+                        <i class="fa-solid fa-arrow-right -rotate-45" aria-hidden="true"></i>
+                    </a>
+                </div>
+                <div class="pill-more" [id]="'project-' + project.slug">
+                    <div class="pill-more-inner">
+                        <p class="pill-description">{{ project.description }}</p>
+                        <a class="pill-link btn-primary" [routerLink]="['/projects', project.slug]">
+                            Voir le projet <i class="fa-solid fa-arrow-right -rotate-45" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
     }
@@ -42,7 +57,7 @@
         <h2 class="screen-title">Travaillons ensemble</h2>
         <p class="contact-sub">Un projet, une question ?</p>
         @for (link of socialLinks; track link.label; let first = $first) {
-        <a class="contact-row" [class.bento-card]="!first" [class.bento-card-ink]="first" [href]="link.url"
+        <a class="contact-row" [class.glass]="!first" [class.glass-ink]="first" [href]="link.url"
             [attr.target]="isExternal(link) ? '_blank' : null"
             [attr.rel]="isExternal(link) ? 'noopener noreferrer' : null">
             <span class="contact-label"><i [class]="link.icon" aria-hidden="true"></i> {{ link.label }}</span>
@@ -52,13 +67,6 @@
         <button type="button" class="back-to-top" (click)="backToTop()">⌃ Retour en haut</button>
     </section>
 </main>
-
-<!-- Sound shortcut for every reel; mirrors the native mute through FeedSound -->
-<button type="button" class="sound-toggle" [class.visible]="onProjectScreen()" aria-label="Son"
-    [attr.aria-pressed]="sound.on()" (click)="toggleSound()">
-    <i class="fa-solid" [class.fa-volume-high]="sound.on()" [class.fa-volume-xmark]="!sound.on()"
-        aria-hidden="true"></i>
-</button>
 
 <div class="indicator" aria-hidden="true">
     @for (i of dots(); track i) {

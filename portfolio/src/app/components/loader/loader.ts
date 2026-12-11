@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, OnInit, output, signal } from '@angular/core';
+import { MOBILE_QUERY } from '../../utils/is-mobile';
 
 const LOADER_TTL_MS = 15 * 60 * 1000;
 const LOADER_DURATION_MS = 1000;
-export const MOBILE_QUERY = '(max-width: 599px)';
 
 @Component({
   selector: 'app-loader',

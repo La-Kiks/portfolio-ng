@@ -1,4 +1,4 @@
-<nav class="bento-card w-full px-5 py-3 md:px-6 md:py-4">
+<nav class="w-full py-2.5 pl-5 pr-3 md:pl-6" [class.glass]="!overMedia()" [class.glass-media]="overMedia()">
     <div class="navbar-row flex flex-wrap items-center justify-between gap-4">
         <a routerLink="/" class="navbar-title">{{ title() }}</a>
         <div class="navbar-items flex items-center gap-2.5">
@@ -7,7 +7,7 @@
             <span class="navbar-button navbar-button-current" aria-current="page">{{ item.label }}</span>
             } @else {
             <button type="button" (click)="item.action?.()" class="navbar-button"
-                [class.navbar-button-primary]="item.primary">
+                [class.btn-primary]="item.primary" [class.navbar-button-primary]="item.primary">
                 {{ item.label }}
             </button>
             }

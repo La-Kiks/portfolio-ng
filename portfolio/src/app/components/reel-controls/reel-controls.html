@@ -1,0 +1,9 @@
+<button type="button" class="reel-button glass-media play-toggle" [attr.aria-label]="playing() ? 'Pause' : 'Lecture'"
+    (click)="player.togglePlay()">
+    <i class="fa-solid" [class.fa-pause]="playing()" [class.fa-play]="!playing()" aria-hidden="true"></i>
+</button>
+<button type="button" class="reel-button glass-media sound-toggle" aria-label="Son"
+    [attr.aria-pressed]="player.sound.on()" (click)="player.toggleSound()">
+    <i class="fa-solid" [class.fa-volume-high]="player.sound.on()" [class.fa-volume-xmark]="!player.sound.on()"
+        aria-hidden="true"></i>
+</button>

@@ -1,21 +1,21 @@
 @if (isLoading()) {
-<section class="carousel-wrapper bento-card w-full h-full flex items-center justify-center">
+<section class="carousel-wrapper glass w-full h-full flex items-center justify-center">
     <p class="text-lg">Chargement...</p>
 </section>
 } @else if (hasError()) {
-<section class="carousel-wrapper bento-card w-full h-full flex items-center justify-center">
+<section class="carousel-wrapper glass w-full h-full flex items-center justify-center">
     <p class="text-lg">Impossible de charger les projets</p>
 </section>
 } @else if (currentProject(); as project) {
-<section class="carousel-wrapper bento-card w-full h-full p-5 md:p-6 flex flex-col gap-4">
+<section class="carousel-wrapper glass w-full h-full p-5 md:p-6 flex flex-col gap-4">
     <div class="flex items-center justify-between gap-3">
         <h2 class="carousel-heading">Projets</h2>
         <div class="flex gap-2.5">
-            <button type="button" (click)="previousProject()" class="carousel-arrow"
+            <button type="button" (click)="previousProject()" class="carousel-arrow glass-inset"
                 aria-label="Projet précédent">
                 <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
             </button>
-            <button type="button" (click)="nextProject()" class="carousel-arrow carousel-arrow-accent"
+            <button type="button" (click)="nextProject()" class="carousel-arrow glass-inset"
                 aria-label="Projet suivant">
                 <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
             </button>
@@ -23,7 +23,7 @@
     </div>
 
     <!-- Mouse shortcut only: the "Voir le projet" link below is the accessible route -->
-    <a [routerLink]="project.route" class="carousel-media bento-frame" tabindex="-1" aria-hidden="true"
+    <a [routerLink]="project.route" class="carousel-media glass-frame" tabindex="-1" aria-hidden="true"
         (mouseenter)="playPreview()" (mouseleave)="stopPreview()">
         <!-- Static priority per NgOptimizedImage instance: slide 0 is the LCP candidate -->
         @if (currentIndex() === 0) {
@@ -52,7 +52,7 @@
             <h3 class="carousel-title">{{ project.title }}</h3>
             <p class="carousel-description">{{ project.description }}</p>
         </div>
-        <a [routerLink]="project.route" class="carousel-cta btn-secondary">
+        <a [routerLink]="project.route" class="carousel-cta btn-primary">
             Voir le projet <i class="fa-solid fa-arrow-right -rotate-45" aria-hidden="true"></i>
         </a>
     </div>

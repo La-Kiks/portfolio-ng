@@ -7,7 +7,7 @@ import {
   signal,
 } from '@angular/core';
 import { Router } from '@angular/router';
-import { Loader, MOBILE_QUERY } from '../../components/loader/loader';
+import { Loader } from '../../components/loader/loader';
 import { MobileFeed } from '../../components/mobile-feed/mobile-feed';
 import { BentoNavbar, NavItem } from '../../components/bentos/bento-navbar/bento-navbar';
 import { BentoCarousel } from '../../components/bentos/bento-carousel/bento-carousel';
@@ -15,6 +15,7 @@ import { BentoTitle } from '../../components/bentos/bento-title/bento-title';
 import { BentoDescription } from '../../components/bentos/bento-description/bento-description';
 import { BentoProfilePicture } from '../../components/bentos/bento-profile-picture/bento-profile-picture';
 import { BentoSocial } from '../../components/bentos/bento-social/bento-social';
+import { isMobile } from '../../utils/is-mobile';
 import { EntranceService } from '../../services/entrance/entrance';
 
 /** Total entrance length (last delay + duration) — must match landing.scss. */
@@ -55,6 +56,11 @@ export class Landing {
   private readonly router = inject(Router);
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
 
+  private readonly projectsItem: NavItem = {
+    id: 1,
+    label: 'Projets',
+    action: () => this.router.navigate(['/projects']),
+  };
   private readonly aboutItem: NavItem = {
     id: 2,
     label: 'À propos',
@@ -64,15 +70,13 @@ export class Landing {
 
   readonly navItems: NavItem[] = [
     { id: 3, label: 'Accueil', current: true },
-    { id: 1, label: 'Projets', action: () => this.router.navigate(['/projects']) },
+    this.projectsItem,
     this.aboutItem,
   ];
-  /** The feed already shows every project. */
-  readonly feedNavItems: NavItem[] = [this.aboutItem];
+  readonly feedNavItems: NavItem[] = [this.projectsItem, this.aboutItem];
 
-  private readonly mobileQuery = window.matchMedia(MOBILE_QUERY);
   /** Below 600px the landing page is the snap feed instead of the bento grid. */
-  readonly isMobile = signal(this.mobileQuery.matches);
+  readonly isMobile = isMobile();
 
   /** Only true when the entrance will actually run (never on mobile), so `.entrance` can't freeze the grid. */
   readonly playEntrance = inject(EntranceService).consume() && entranceDuration() > 0;
@@ -83,10 +87,6 @@ export class Landing {
 
   constructor() {
     const destroyRef = inject(DestroyRef);
-    const onMobileChange = (event: MediaQueryListEvent): void => this.isMobile.set(event.matches);
-    this.mobileQuery.addEventListener('change', onMobileChange);
-    destroyRef.onDestroy(() => this.mobileQuery.removeEventListener('change', onMobileChange));
-
     const duration = this.playEntrance ? entranceDuration() : 0;
     if (duration <= 0) {
       return;

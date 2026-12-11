@@ -10,8 +10,20 @@ import { FeedSound } from '../../services/feed-sound/feed-sound';
 import { stubMedia } from '../../../testing/media-stubs';
 
 const PROJECTS: Project[] = [
-  makeProject({ id: '1', slug: 'alpha', title: 'Alpha', description: 'First', images: ['images/a.webp'] }),
-  makeProject({ id: '2', slug: 'beta', title: 'Beta', description: 'Second', images: ['images/b.webp'] }),
+  makeProject({
+    id: '1',
+    slug: 'alpha',
+    title: 'Alpha',
+    description: 'First',
+    images: ['images/a.webp'],
+  }),
+  makeProject({
+    id: '2',
+    slug: 'beta',
+    title: 'Beta',
+    description: 'Second',
+    images: ['images/b.webp'],
+  }),
 ];
 
 let observerCallback: IntersectionObserverCallback;
@@ -110,9 +122,11 @@ describe('MobileFeed', () => {
 
   it('links each project and the contact actions', async () => {
     const fixture = await setup();
-    const projectLinks = el(fixture).querySelectorAll<HTMLAnchorElement>('.project-link');
-    expect(projectLinks[0].getAttribute('href')).toBe('/projects/alpha');
-    expect(projectLinks[1].getAttribute('href')).toBe('/projects/beta');
+    for (const selector of ['.pill-arrow', '.pill-link']) {
+      const links = el(fixture).querySelectorAll<HTMLAnchorElement>(selector);
+      expect(links[0].getAttribute('href')).toBe('/projects/alpha');
+      expect(links[1].getAttribute('href')).toBe('/projects/beta');
+    }
 
     const rows = el(fixture).querySelectorAll<HTMLAnchorElement>('.contact-row');
     expect(rows.length).toBe(4);
@@ -122,25 +136,84 @@ describe('MobileFeed', () => {
     expect(rows[1].getAttribute('rel')).toBe('noopener noreferrer');
   });
 
-  function soundToggle(fixture: { nativeElement: HTMLElement }): HTMLButtonElement {
-    return el(fixture).querySelector('.sound-toggle') as HTMLButtonElement;
+  function soundToggle(fixture: { nativeElement: HTMLElement }, screen = 1): HTMLButtonElement {
+    return el(fixture).querySelector(
+      `[data-screen="${screen}"] .sound-toggle`,
+    ) as HTMLButtonElement;
   }
+
+  function playToggle(fixture: { nativeElement: HTMLElement }, screen = 1): HTMLButtonElement {
+    return el(fixture).querySelector(`[data-screen="${screen}"] .play-toggle`) as HTMLButtonElement;
+  }
+
+  it('gives every reel its own controls instead of the native ones', async () => {
+    const fixture = await setup();
+    expect(el(fixture).querySelectorAll('.sound-toggle').length).toBe(2);
+    expect(el(fixture).querySelectorAll('.play-toggle').length).toBe(2);
+    expect(el(fixture).querySelector('video[controls]')).toBeNull();
+  });
+
+  it('pause button pauses the active reel, then resumes it', async () => {
+    const fixture = await setup();
+    report(fixture, 1, 1);
+    const button = playToggle(fixture);
+    expect(button.getAttribute('aria-label')).toBe('Pause');
+    expect(playToggle(fixture, 2).getAttribute('aria-label')).toBe('Lecture');
+
+    media.pause.mockClear();
+    button.click();
+    fixture.detectChanges();
+    expect(media.pause.mock.contexts).toEqual([reel(fixture, 1)]);
+    expect(button.getAttribute('aria-label')).toBe('Lecture');
+
+    media.play.mockClear();
+    button.click();
+    fixture.detectChanges();
+    expect(media.play.mock.contexts).toEqual([reel(fixture, 1)]);
+    expect(button.getAttribute('aria-label')).toBe('Pause');
+  });
+
+  it('tapping the reel pauses it', async () => {
+    const fixture = await setup();
+    report(fixture, 1, 1);
+    media.pause.mockClear();
+    reel(fixture, 1).click();
+    expect(media.pause.mock.contexts).toEqual([reel(fixture, 1)]);
+  });
+
+  it('tapping the reel while its sound is blocked unmutes it without pausing', async () => {
+    const fixture = await setup();
+    await blockedAutoplay(fixture);
+    media.pause.mockClear();
+    reel(fixture, 1).click();
+    expect(reel(fixture, 1).muted).toBe(false);
+    expect(media.pause).not.toHaveBeenCalled();
+  });
+
+  it('pausing while the sound is blocked does not restart the reel', async () => {
+    const fixture = await setup();
+    await blockedAutoplay(fixture);
+    media.play.mockClear();
+    playToggle(fixture).click();
+    expect(media.play).not.toHaveBeenCalled();
+    expect(fixture.componentInstance.player.playing()).toBe(false);
+  });
+
+  it('follows a pause the browser decided on its own', async () => {
+    const fixture = await setup();
+    report(fixture, 1, 1);
+    reel(fixture, 1).dispatchEvent(new Event('pause'));
+    fixture.detectChanges();
+    expect(playToggle(fixture).getAttribute('aria-label')).toBe('Lecture');
+
+    // A reel that is not on screen has no say
+    reel(fixture, 2).dispatchEvent(new Event('play'));
+    expect(fixture.componentInstance.player.playing()).toBe(false);
+  });
 
   it('has no floating About button', async () => {
     const fixture = await setup();
     expect(el(fixture).querySelector('.about-fab')).toBeNull();
-  });
-
-  it('shows the sound button only on project screens', async () => {
-    const fixture = await setup();
-    expect(el(fixture).querySelectorAll('.sound-toggle').length).toBe(1);
-    expect(soundToggle(fixture).classList).not.toContain('visible');
-
-    report(fixture, 1, 1);
-    expect(soundToggle(fixture).classList).toContain('visible');
-
-    report(fixture, 3, 1);
-    expect(soundToggle(fixture).classList).not.toContain('visible');
   });
 
   it('sound button toggles the sound of every reel', async () => {
@@ -196,19 +269,6 @@ describe('MobileFeed', () => {
       expect(video.muted).toBe(true);
     }
     expect(media.play).not.toHaveBeenCalled();
-  });
-
-  it('sound button follows the native mute', async () => {
-    const fixture = await setup();
-    report(fixture, 1, 1);
-
-    reel(fixture, 1).muted = true;
-    fixture.detectChanges();
-    expect(soundToggle(fixture).getAttribute('aria-pressed')).toBe('false');
-
-    reel(fixture, 1).muted = false;
-    fixture.detectChanges();
-    expect(soundToggle(fixture).getAttribute('aria-pressed')).toBe('true');
   });
 
   it('highlights the indicator dot of the screen in view', async () => {
@@ -312,17 +372,6 @@ describe('MobileFeed', () => {
     expect(reel(fixture, 3).getAttribute('preload')).toBe('none');
   });
 
-  it('reels have native controls and no per-reel buttons', async () => {
-    const fixture = await setup();
-    const videos = Array.from(el(fixture).querySelectorAll('.feed video'));
-    expect(videos.length).toBe(2);
-    for (const video of videos) {
-      expect(video.hasAttribute('controls')).toBe(true);
-    }
-    expect(el(fixture).querySelector('.screen-frame button')).toBeNull();
-    expect(el(fixture).querySelector('.reel-play-toggle')).toBeNull();
-  });
-
   it('active reel plays unmuted by default', async () => {
     const fixture = await setup();
     report(fixture, 1, 1);
@@ -345,23 +394,6 @@ describe('MobileFeed', () => {
     const video = reel(fixture, 1);
     expect(video.muted).toBe(true);
     expect(media.play.mock.contexts).toEqual([video, video]);
-    expect(TestBed.inject(FeedSound).on()).toBe(true);
-  });
-
-  it('fallback muting does not count as a user mute', async () => {
-    const fixture = await setup();
-    const video = reel(fixture, 1);
-    const changes = vi.fn();
-    video.addEventListener('volumechange', changes);
-    await blockedAutoplay(fixture);
-
-    // jsdom fires volumechange on the fallback's own `muted = true`.
-    expect(changes).toHaveBeenCalledTimes(1);
-    expect(video.muted).toBe(true);
-    expect(TestBed.inject(FeedSound).on()).toBe(true);
-
-    // Browsers queue volumechange: a late echo of the pre-play sync is not a user mute either.
-    video.dispatchEvent(new Event('volumechange'));
     expect(TestBed.inject(FeedSound).on()).toBe(true);
   });
 
@@ -420,45 +452,6 @@ describe('MobileFeed', () => {
     expect(reel(fixture, 1).muted).toBe(true);
   });
 
-  it('user mute is remembered', async () => {
-    const fixture = await setup();
-    report(fixture, 1, 1);
-    const video = reel(fixture, 1);
-
-    video.muted = true;
-    video.dispatchEvent(new Event('volumechange'));
-    fixture.detectChanges();
-    expect(TestBed.inject(FeedSound).on()).toBe(false);
-
-    report(fixture, 2, 1);
-    expect(reel(fixture, 2).muted).toBe(true);
-  });
-
-  it('volume at zero counts as a mute', async () => {
-    const fixture = await setup();
-    report(fixture, 1, 1);
-    const video = reel(fixture, 1);
-
-    video.volume = 0;
-    video.dispatchEvent(new Event('volumechange'));
-    expect(TestBed.inject(FeedSound).on()).toBe(false);
-  });
-
-  it('user unmute restores sound', async () => {
-    const fixture = await setup();
-    report(fixture, 1, 1);
-    const video = reel(fixture, 1);
-    video.muted = true;
-    video.dispatchEvent(new Event('volumechange'));
-    fixture.detectChanges();
-
-    video.muted = false;
-    video.dispatchEvent(new Event('volumechange'));
-    fixture.detectChanges();
-    expect(TestBed.inject(FeedSound).on()).toBe(true);
-    expect(reel(fixture, 2).muted).toBe(false);
-  });
-
   it('does not replay a reel whose unmuted play is rejected after scrolling on', async () => {
     const fixture = await setup();
     media.play.mockRejectedValueOnce(new DOMException('', 'NotAllowedError'));
@@ -487,6 +480,9 @@ describe('MobileFeed', () => {
     const fixture = await setup();
     report(fixture, 1, 1);
     expect(media.play).not.toHaveBeenCalled();
+
+    playToggle(fixture).click();
+    expect(media.play.mock.contexts).toEqual([reel(fixture, 1)]);
   });
 
   it('no autoplay when the connection asks to save data', async () => {
@@ -544,9 +540,7 @@ describe('MobileFeed', () => {
   });
 
   function description(fixture: { nativeElement: HTMLElement }, screen: number): HTMLButtonElement {
-    return el(fixture).querySelector(
-      `[data-screen="${screen}"] .screen-description`,
-    ) as HTMLButtonElement;
+    return el(fixture).querySelector(`[data-screen="${screen}"] .pill-toggle`) as HTMLButtonElement;
   }
 
   it('makes the intro title the page heading', async () => {
@@ -564,21 +558,21 @@ describe('MobileFeed', () => {
     button.click();
     fixture.detectChanges();
     expect(button.getAttribute('aria-expanded')).toBe('true');
-    expect(button.classList).toContain('open');
+    expect(button.closest('.pill')?.classList).toContain('open');
 
     button.click();
     fixture.detectChanges();
     expect(button.getAttribute('aria-expanded')).toBe('false');
-    expect(button.classList).not.toContain('open');
+    expect(button.closest('.pill')?.classList).not.toContain('open');
   });
 
   it('keeps a single description open', async () => {
     const fixture = await setup();
-    description(fixture, 0).click();
     description(fixture, 1).click();
+    description(fixture, 2).click();
     fixture.detectChanges();
-    expect(description(fixture, 0).getAttribute('aria-expanded')).toBe('false');
-    expect(description(fixture, 1).getAttribute('aria-expanded')).toBe('true');
+    expect(description(fixture, 1).getAttribute('aria-expanded')).toBe('false');
+    expect(description(fixture, 2).getAttribute('aria-expanded')).toBe('true');
   });
 
   it('folds the open description when the active screen changes', async () => {

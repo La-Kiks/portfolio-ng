@@ -1,4 +1,4 @@
-<div class="project-list-root bg-page min-h-screen flex flex-col">
+<div class="project-list-root min-h-screen flex flex-col">
     <div class="project-list-layout px-4 md:px-6 py-4 md:py-6">
         <app-bento-navbar title="Kilian Audroin" [navItems]="navItems"></app-bento-navbar>
 
@@ -6,29 +6,35 @@
             <h1 class="sr-only">Projets</h1>
 
             @if (loadError()) {
-            <p class="bento-card project-message">Impossible de charger les projets</p>
+            <p class="glass project-message">Impossible de charger les projets</p>
             } @else if (projects(); as cards) {
             <div class="project-grid">
                 @for (card of cards; track card.slug; let first = $first) {
-                <a [routerLink]="['/projects', card.slug]" class="project-card bento-card"
+                <a [routerLink]="['/projects', card.slug]" class="project-card" [class.glass]="!isMobile()"
                     [class.project-card-featured]="first">
-                    <div class="project-image bento-frame">
-                        <img [ngSrc]="card.image" fill [priority]="first" alt="" class="object-cover" />
-                    </div>
-                    <h2 class="project-title">{{ card.title }}</h2>
-                    <p class="project-description">{{ card.description }}</p>
-                    @if (card.tags.length > 0) {
-                    <div class="project-tags">
-                        @for (tag of card.tags; track tag) {
-                        <span class="project-tag">{{ tag }}</span>
+                    <div class="project-image glass-frame">
+                        @if (isMobile()) {
+                        <img [ngSrc]="card.vertical" fill [priority]="first" alt="" class="object-cover object-top" />
+                        } @else {
+                        <img [ngSrc]="card.landscape" fill [priority]="first" alt="" class="object-cover" />
                         }
                     </div>
-                    }
+                    <div class="project-info" [class.glass-media]="isMobile()">
+                        <h2 class="project-title">{{ card.title }}</h2>
+                        <p class="project-description">{{ card.description }}</p>
+                        @if (card.tags.length > 0) {
+                        <div class="project-tags">
+                            @for (tag of card.tags; track tag) {
+                            <span class="project-tag glass-chip">{{ tag }}</span>
+                            }
+                        </div>
+                        }
+                    </div>
                 </a>
                 }
             </div>
             } @else {
-            <p class="bento-card project-message">Chargement...</p>
+            <p class="glass project-message">Chargement...</p>
             }
         </main>
     </div>

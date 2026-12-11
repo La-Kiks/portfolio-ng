@@ -1,0 +1,15 @@
+:host {
+  display: flex;
+  gap: 0.625rem;
+}
+
+.reel-button {
+  display: grid;
+  place-items: center;
+  width: 2.875rem;
+  height: 2.875rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}

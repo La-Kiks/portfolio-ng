@@ -12,10 +12,9 @@
 }
 
 .landing-grid mark {
-  padding: 0 0.25rem;
-  border-radius: 0.25rem;
-  background-color: var(--color-accent);
-  color: var(--color-ink);
+  background: none;
+  color: inherit;
+  font-weight: 700;
 }
 
 /* Desktop layout - max-width scales with the fluid root size (styles.scss) */
@@ -77,7 +76,7 @@
 }
 
 /* ============================================================
-   Entrance animation (tablet + desktop, first landing view only)
+   Entrance animation, slides only: fading would break the glass (tablet + desktop, first landing view only)
    Totals must match DESKTOP_ENTRANCE_MS (1680) / TABLET_ENTRANCE_MS (1300) in landing.ts
    The bento-enter keyframes live in styles.scss: see the note there.
    ============================================================ */
@@ -91,7 +90,7 @@
     animation-play-state: paused;
   }
 
-  /* Tablet: short slides with fade */
+  /* Tablet: short slides */
   @media (min-width: 600px) and (max-width: 1023px) {
     .landing-root.entrance {
       .grid-navbar,
@@ -100,7 +99,6 @@
       .grid-profile,
       .grid-carousel,
       .grid-social {
-        --enter-opacity: 0;
         animation: bento-enter 700ms cubic-bezier(0.22, 1, 0.36, 1) var(--enter-delay, 0ms) both;
       }
 
@@ -136,7 +134,7 @@
     }
   }
 
-  /* Desktop: slides, no fade. Text bentos start inside the viewport so Chrome sees an LCP candidate */
+  /* Desktop: long slides. Text bentos start inside the viewport so Chrome sees an LCP candidate */
   @media (min-width: 1024px) {
     .landing-root.entrance {
       .grid-navbar,

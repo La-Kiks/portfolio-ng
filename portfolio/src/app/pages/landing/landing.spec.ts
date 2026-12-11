@@ -235,9 +235,12 @@ describe('Landing', () => {
     expect(current.textContent).toContain('Accueil');
   });
 
-  it('gives the feed the About item only', () => {
+  it('gives the feed the Projets and About items', () => {
     stubViewport(390);
     const fixture = TestBed.createComponent(Landing);
-    expect(fixture.componentInstance.feedNavItems.map((item) => item.label)).toEqual(['À propos']);
+    expect(fixture.componentInstance.feedNavItems.map((item) => item.label)).toEqual([
+      'Projets',
+      'À propos',
+    ]);
   });
 });

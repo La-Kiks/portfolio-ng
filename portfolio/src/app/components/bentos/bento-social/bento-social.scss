@@ -13,11 +13,11 @@
   font-size: 1.125rem;
   font-weight: 700;
   text-decoration: none;
-  transition: transform 150ms ease;
+  transition: transform 250ms var(--ease-glass);
 }
 
 .social-link:hover {
-  transform: translate(-2px, -2px);
+  transform: scale(1.02);
 }
 
 .social-label {
@@ -37,7 +37,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .social-link {
+  .social-link,
+  .social-link:hover {
+    transform: none;
     transition: none;
   }
 }

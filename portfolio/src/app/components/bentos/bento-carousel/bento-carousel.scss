@@ -15,32 +15,23 @@
   justify-content: center;
   width: 2.875rem;
   height: 2.875rem;
-  background-color: var(--color-surface);
-  color: var(--color-ink);
-  border: 2px solid var(--color-ink);
-  border-radius: 0.875rem;
+  border-radius: 50%;
   cursor: pointer;
-}
-
-.carousel-arrow-accent {
-  background-color: var(--color-accent);
 }
 
 .carousel-media {
   display: block;
   flex: 1;
   min-height: 19.375rem;
-  border-radius: 0.875rem;
+  border-radius: var(--radius-inner);
   box-shadow: none;
 }
 
-/* Clickable, unlike the reference's decorative dots: the ink border carries the contrast */
 .carousel-indicator {
   width: 0.5rem;
   height: 0.5rem;
   padding: 0;
-  background-color: var(--color-accent-muted);
-  border: 1px solid var(--color-ink);
+  background-color: color-mix(in srgb, var(--color-ink) 55%, transparent);
   border-radius: 0.25rem;
   cursor: pointer;
 }
@@ -71,18 +62,12 @@
   color: var(--color-ink-soft);
 }
 
-/* Subtle hover: controls lift onto a hard shadow, the picture zooms inside its frame */
-.carousel-arrow,
-.carousel-cta {
-  transition:
-    transform 150ms ease,
-    box-shadow 150ms ease;
+.carousel-arrow {
+  transition: background-color 150ms ease;
 }
 
-.carousel-arrow:hover,
-.carousel-cta:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 2px 2px 0 var(--color-ink);
+.carousel-arrow:hover {
+  background-color: rgb(255 255 255 / 0.75);
 }
 
 /* Poster image underneath, video stacked on top in the same box */
@@ -125,7 +110,7 @@
   height: 2.5rem;
   padding-left: 0.125rem;
   background-color: var(--color-ink);
-  color: var(--color-surface);
+  color: var(--color-accent);
   border-radius: 50%;
   font-size: 0.875rem;
   pointer-events: none;
@@ -138,15 +123,12 @@
 
 @media (prefers-reduced-motion: reduce) {
   .carousel-arrow,
-  .carousel-cta,
   .carousel-poster,
   .carousel-video,
   .carousel-play-hint {
     transition: none;
   }
 
-  .carousel-arrow:hover,
-  .carousel-cta:hover,
   .carousel-media:hover .carousel-poster,
   .carousel-media:hover .carousel-video {
     transform: none;

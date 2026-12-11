@@ -6,9 +6,10 @@ import { of } from 'rxjs';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ProjectDetail } from './project-detail';
-import { MOBILE_QUERY } from '../../../components/loader/loader';
+import { MOBILE_QUERY } from '../../../utils/is-mobile';
+import { FeedSound } from '../../../services/feed-sound/feed-sound';
 import { makeProject } from '../../../../testing/project-fixture';
-import { stubMatchMedia } from '../../../../testing/media-stubs';
+import { stubMatchMedia, stubMedia } from '../../../../testing/media-stubs';
 
 const PROJECTS = [
   makeProject({
@@ -27,6 +28,7 @@ const PROJECTS = [
 describe('ProjectDetail', () => {
   let fixture: ComponentFixture<ProjectDetail>;
   let httpMock: HttpTestingController;
+  let media: ReturnType<typeof stubMedia>;
 
   function setup(slug: string): void {
     TestBed.configureTestingModule({
@@ -51,6 +53,7 @@ describe('ProjectDetail', () => {
 
   beforeEach(() => {
     stubMatchMedia(() => false);
+    media = stubMedia();
   });
 
   afterEach(() => {
@@ -87,6 +90,57 @@ describe('ProjectDetail', () => {
 
     expect(video.getAttribute('src')).toMatch(/vertical\.mp4$/);
     expect(video.getAttribute('poster')).toMatch(/vertical\.webp$/);
+    expect(video.hasAttribute('controls')).toBe(false);
+    expect(video.loop).toBe(true);
+  });
+
+  /** Phone-sized page, loader gone: where the video starts. */
+  function renderMobile(reduceMotion = false): HTMLElement {
+    stubMatchMedia((query) => query === MOBILE_QUERY || (reduceMotion && query.includes('reduce')));
+    const el = render();
+    expect(media.play).not.toHaveBeenCalled();
+    fixture.componentInstance.onProjectLoaderComplete();
+    fixture.detectChanges();
+    return el;
+  }
+
+  it('plays the mobile video once the loader is gone', () => {
+    const el = renderMobile();
+
+    expect(media.play.mock.contexts).toEqual([el.querySelector('video')]);
+    expect(el.querySelector('.play-toggle')?.getAttribute('aria-label')).toBe('Pause');
+  });
+
+  it("follows the feed's sound choice on mobile", () => {
+    const video = renderMobile().querySelector('video');
+    expect(video?.muted).toBe(false);
+
+    TestBed.inject(FeedSound).set(false);
+    fixture.componentInstance.player.togglePlay();
+    fixture.componentInstance.player.togglePlay();
+    expect(video?.muted).toBe(true);
+  });
+
+  it('does not autoplay under reduced motion', () => {
+    renderMobile(true);
+    expect(media.play).not.toHaveBeenCalled();
+  });
+
+  it('keeps the same content in the mobile sheet', () => {
+    const sheet = renderMobile().querySelector('.detail-sheet');
+
+    expect(sheet?.querySelector('h1')?.textContent).toContain('Sport Event');
+    expect(sheet?.textContent).toContain('Voir le projet');
+    expect(sheet?.querySelectorAll('.detail-gallery a').length).toBe(2);
+  });
+
+  it('keeps a back link and the video controls above the sheet', () => {
+    const el = renderMobile();
+
+    const back = el.querySelector('.detail-bar a');
+    expect(back?.getAttribute('href')).toBe('/');
+    expect(back?.getAttribute('aria-label')).toBe("Retour à l'accueil");
+    expect(el.querySelectorAll('.detail-bar button').length).toBe(2);
   });
 
   it('renders the gallery from images', () => {

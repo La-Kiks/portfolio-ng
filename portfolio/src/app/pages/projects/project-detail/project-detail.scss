@@ -45,18 +45,13 @@
   max-width: 60ch;
   font-size: 1.125rem;
   line-height: 1.45;
-  color: var(--color-surface);
+  color: var(--color-ink-soft);
 }
 
 .detail-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-}
-
-/* btn-primary is ink on ink here: outline it so it stays visible on the title card */
-.detail-btn-outline {
-  border-color: var(--color-accent);
 }
 
 /* Video hero */
@@ -72,12 +67,70 @@
   }
 }
 
-/* Mobile vertical cut: capped so the title card stays reachable */
-.detail-video-vertical {
-  aspect-ratio: 9 / 16;
-  width: min(100%, calc(80vh * 9 / 16));
-  max-height: 80vh;
-  margin: 0 auto;
+/* Mobile: the sheet scrolls up over the video, the bar stays in reach */
+.detail-stage {
+  position: fixed;
+  inset: 0;
+  height: 100vh;
+  height: 100lvh;
+}
+
+.detail-bar {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  right: 0.75rem;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+
+  > * {
+    pointer-events: auto;
+  }
+}
+
+.detail-bar-back {
+  display: grid;
+  place-items: center;
+  width: 2.875rem;
+  height: 2.875rem;
+  border-radius: 50%;
+  text-decoration: none;
+}
+
+.detail-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  min-height: 100vh;
+  margin-top: 56vh;
+  margin-top: 56svh;
+  padding: 1.5rem 1.25rem 2rem;
+  border-radius: 2rem 2rem 0 0;
+  /* Long text over a moving picture: barely see-through */
+  background: linear-gradient(160deg, rgb(255 234 150 / 0.98), rgb(255 217 92 / 0.97));
+
+  .detail-title {
+    font-size: 2rem;
+  }
+
+  .detail-description {
+    margin-top: -0.5rem;
+  }
+
+  .detail-actions > * {
+    flex: 1;
+    padding-inline: 1rem;
+  }
+
+  .detail-card {
+    padding: 0;
+  }
+
+  .detail-card-title {
+    margin-bottom: 0.5rem;
+  }
 }
 
 /* Detail cards */
@@ -133,15 +186,6 @@
   list-style: none;
 }
 
-.detail-chip {
-  padding: 0.25rem 0.75rem;
-  background-color: var(--color-accent-pale);
-  border: 2px solid var(--color-ink);
-  border-radius: 0.5rem;
-  font-size: 0.875rem;
-  font-weight: 600;
-}
-
 /* Gallery */
 .detail-gallery {
   display: flex;
@@ -166,10 +210,10 @@
 .detail-capture {
   display: block;
   aspect-ratio: 16 / 10;
-  transition: transform 150ms ease;
+  transition: transform 250ms var(--ease-glass);
 
   &:hover {
-    transform: translate(-2px, -2px);
+    transform: scale(1.015);
   }
 
   &:focus-visible {
@@ -201,7 +245,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .detail-capture {
+  .detail-capture,
+  .detail-capture:hover {
+    transform: none;
     transition: none;
   }
 }

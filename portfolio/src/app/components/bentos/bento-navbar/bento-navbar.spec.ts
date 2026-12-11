@@ -31,6 +31,16 @@ describe('BentoNavbar', () => {
     );
   });
 
+  it('uses the readable glass over a picture', () => {
+    const nav: HTMLElement = fixture.nativeElement.querySelector('nav');
+    expect(nav.classList).toContain('glass');
+
+    fixture.componentRef.setInput('overMedia', true);
+    fixture.detectChanges();
+    expect(nav.classList).toContain('glass-media');
+    expect(nav.classList).not.toContain('glass');
+  });
+
   it('marks primary items', () => {
     fixture.componentRef.setInput('navItems', [
       { id: 1, label: 'Projets' },

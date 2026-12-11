@@ -1,12 +1,24 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
-import { AsyncPipe, NgOptimizedImage } from '@angular/common';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  ElementRef,
+  afterRenderEffect,
+  inject,
+  signal,
+  untracked,
+  viewChild,
+} from '@angular/core';
+import { AsyncPipe, NgOptimizedImage, NgTemplateOutlet } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
 import { catchError, map, Observable, of, startWith, switchMap, tap } from 'rxjs';
 import { Project, ProjectService } from '../../../services/projects/project';
 import { VideoSeo } from '../../../services/video-seo/video-seo';
 import { ProjectLoader } from '../../../components/project-loader/project-loader';
-import { MOBILE_QUERY } from '../../../components/loader/loader';
+import { ReelControls } from '../../../components/reel-controls/reel-controls';
+import { ReelPlayer } from '../../../services/reel-player/reel-player';
+import { isMobile } from '../../../utils/is-mobile';
 
 interface GalleryImage {
   src: string;
@@ -35,7 +47,8 @@ function galleryOf(project: Project): GalleryImage[] {
 
 @Component({
   selector: 'app-project-detail',
-  imports: [AsyncPipe, NgOptimizedImage, RouterLink, ProjectLoader],
+  imports: [AsyncPipe, NgOptimizedImage, NgTemplateOutlet, RouterLink, ProjectLoader, ReelControls],
+  providers: [ReelPlayer],
   templateUrl: './project-detail.html',
   styleUrl: './project-detail.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -49,9 +62,10 @@ export class ProjectDetail {
 
   readonly showProjectLoader = signal(true);
 
-  private readonly mobileQuery = window.matchMedia(MOBILE_QUERY);
-  /** Below 600px the hero plays the vertical cut. */
-  readonly isMobile = signal(this.mobileQuery.matches);
+  /** Below 600px the vertical video fills the screen, under a sheet holding the details. */
+  readonly isMobile = isMobile();
+  readonly player = inject(ReelPlayer);
+  private readonly reel = viewChild<ElementRef<HTMLVideoElement>>('reel');
 
   readonly projectState$: Observable<ProjectState> = this.route.params.pipe(
     switchMap((params) =>
@@ -89,12 +103,13 @@ export class ProjectDetail {
   );
 
   constructor() {
-    const destroyRef = inject(DestroyRef);
-    const onMobileChange = (event: MediaQueryListEvent): void => this.isMobile.set(event.matches);
-    this.mobileQuery.addEventListener('change', onMobileChange);
-    destroyRef.onDestroy(() => {
-      this.mobileQuery.removeEventListener('change', onMobileChange);
-      this.videoSeo.clear();
+    inject(DestroyRef).onDestroy(() => this.videoSeo.clear());
+    // Not before the loader has slid away: the video starts with sound.
+    afterRenderEffect(() => {
+      const video = this.reel()?.nativeElement;
+      const reels = video ? [video] : [];
+      const active = this.showProjectLoader() ? undefined : video;
+      untracked(() => this.player.show(reels, active));
     });
   }
 

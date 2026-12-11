@@ -2,132 +2,162 @@
 <app-project-loader (loadingComplete)="onProjectLoaderComplete()"></app-project-loader>
 }
 
-<div class="bg-page min-h-screen px-4 py-4 md:px-6 md:py-6">
-    @if (projectState$ | async; as state) {
-
-        <!-- Loading State -->
-        @if (state.isLoading) {
-        <div class="flex items-center justify-center min-h-screen">
-            <p class="text-ink text-lg">Chargement du projet...</p>
-        </div>
+<ng-template #links let-project>
+    @if (project.link || project.github) {
+    <div class="detail-actions">
+        @if (project.link) {
+        <a [href]="project.link" target="_blank" rel="noopener noreferrer" class="btn-primary">
+            Voir le projet <i class="fa-solid fa-arrow-right -rotate-45" aria-hidden="true"></i>
+        </a>
         }
-
-        <!-- Error State -->
-        @if (state.error && !state.isLoading) {
-        <div class="flex items-center justify-center min-h-screen">
-            <p class="text-ink font-bold text-lg">{{ state.error }}</p>
-        </div>
+        @if (project.github) {
+        <a [href]="project.github" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+            Voir le code <i class="fa-solid fa-arrow-right -rotate-45" aria-hidden="true"></i>
+        </a>
         }
+    </div>
+    }
+</ng-template>
 
-        <!-- Project Content -->
-        @if (state.project; as project) {
-        <main class="detail-layout">
-
-            <a routerLink="/" class="detail-back">← Retour à l'accueil</a>
-
-            <!-- Title card: links sit top-right on desktop, under the text on mobile -->
-            <header class="detail-header bento-card-ink">
-                <div class="detail-intro">
-                    <h1 class="detail-title">{{ project.title }}</h1>
-                    <p class="detail-description">{{ project.description }}</p>
-                </div>
-
-                @if (project.link || project.github) {
-                <div class="detail-actions">
-                    @if (project.link) {
-                    <a [href]="project.link" target="_blank" rel="noopener noreferrer" class="btn-secondary">
-                        Voir le projet <i class="fa-solid fa-arrow-right -rotate-45" aria-hidden="true"></i>
-                    </a>
-                    }
-                    @if (project.github) {
-                    <a [href]="project.github" target="_blank" rel="noopener noreferrer"
-                        class="btn-primary detail-btn-outline">
-                        Voir le code <i class="fa-solid fa-arrow-right -rotate-45" aria-hidden="true"></i>
-                    </a>
-                    }
-                </div>
-                }
-            </header>
-
-            <!-- Video hero: vertical cut on mobile, landscape elsewhere -->
-            <div class="detail-video bento-frame" [class.detail-video-vertical]="isMobile()">
-                <video [src]="isMobile() ? project.video.vertical : project.video.landscape"
-                    [poster]="isMobile() ? project.video.posterVertical : project.video.posterLandscape"
-                    controls playsinline preload="metadata"
-                    [attr.aria-label]="'Vidéo de présentation — ' + project.title"></video>
-            </div>
-
-            <!-- Details: two columns from md -->
-            <div class="detail-grid">
-                <div class="detail-column">
-                    @if (project.context) {
-                    <section class="detail-card bento-card">
-                        <h2 class="detail-card-title">Contexte</h2>
-                        <p class="detail-text">{{ project.context }}</p>
-                    </section>
-                    }
-                    @if (project.objectives) {
-                    <section class="detail-card bento-card">
-                        <h2 class="detail-card-title">Objectifs</h2>
-                        <p class="detail-text">{{ project.objectives }}</p>
-                    </section>
-                    }
-                    @if (project.results) {
-                    <section class="detail-card bento-card">
-                        <h2 class="detail-card-title">Résultats</h2>
-                        <p class="detail-text">{{ project.results }}</p>
-                    </section>
-                    }
-                </div>
-
-                <div class="detail-column">
-                    @if (project.stack?.length) {
-                    <section class="detail-card bento-card">
-                        <h2 class="detail-card-title">Stack technique</h2>
-                        <ul class="detail-chips">
-                            @for (tech of project.stack; track tech) {
-                            <li class="detail-chip">{{ tech }}</li>
-                            }
-                        </ul>
-                    </section>
-                    }
-                    @if (project.skills?.length) {
-                    <section class="detail-card bento-card">
-                        <h2 class="detail-card-title">Compétences</h2>
-                        <ul class="detail-list">
-                            @for (skill of project.skills; track skill) {
-                            <li>{{ skill }}</li>
-                            }
-                        </ul>
-                    </section>
-                    }
-                    @if (project.improvements?.length) {
-                    <section class="detail-card bento-card">
-                        <h2 class="detail-card-title">Pistes d'amélioration</h2>
-                        <ul class="detail-list">
-                            @for (improvement of project.improvements; track improvement) {
-                            <li>{{ improvement }}</li>
-                            }
-                        </ul>
-                    </section>
-                    }
-                </div>
-            </div>
-
-            <!-- Gallery -->
-            @if (state.gallery.length > 0) {
-            <section class="detail-gallery">
-                <h2 class="detail-gallery-title">Galerie</h2>
-                <div class="detail-gallery-grid">
-                    @for (image of state.gallery; track image.src) {
-                    <a [href]="image.src" target="_blank" rel="noopener" class="detail-capture bento-frame">
-                        <img [ngSrc]="image.src" fill [alt]="image.alt" class="object-cover" />
-                    </a>
-                    }
-                </div>
-            </section>
+<ng-template #stack let-project>
+    @if (project.stack?.length) {
+    <section class="detail-card" [class.glass]="!isMobile()">
+        <h2 class="detail-card-title">Stack technique</h2>
+        <ul class="detail-chips">
+            @for (tech of project.stack; track tech) {
+            <li class="glass-chip">{{ tech }}</li>
             }
-        </main>
-        }
+        </ul>
+    </section>
+    }
+</ng-template>
+
+<ng-template #story let-project>
+    @if (project.context) {
+    <section class="detail-card" [class.glass]="!isMobile()">
+        <h2 class="detail-card-title">Contexte</h2>
+        <p class="detail-text">{{ project.context }}</p>
+    </section>
+    }
+    @if (project.objectives) {
+    <section class="detail-card" [class.glass]="!isMobile()">
+        <h2 class="detail-card-title">Objectifs</h2>
+        <p class="detail-text">{{ project.objectives }}</p>
+    </section>
+    }
+    @if (project.results) {
+    <section class="detail-card" [class.glass]="!isMobile()">
+        <h2 class="detail-card-title">Résultats</h2>
+        <p class="detail-text">{{ project.results }}</p>
+    </section>
+    }
+</ng-template>
+
+<ng-template #lists let-project>
+    @if (project.skills?.length) {
+    <section class="detail-card" [class.glass]="!isMobile()">
+        <h2 class="detail-card-title">Compétences</h2>
+        <ul class="detail-list">
+            @for (skill of project.skills; track skill) {
+            <li>{{ skill }}</li>
+            }
+        </ul>
+    </section>
+    }
+    @if (project.improvements?.length) {
+    <section class="detail-card" [class.glass]="!isMobile()">
+        <h2 class="detail-card-title">Pistes d'amélioration</h2>
+        <ul class="detail-list">
+            @for (improvement of project.improvements; track improvement) {
+            <li>{{ improvement }}</li>
+            }
+        </ul>
+    </section>
+    }
+</ng-template>
+
+<ng-template #gallery let-images>
+    @if (images.length > 0) {
+    <section class="detail-gallery">
+        <h2 class="detail-gallery-title">Galerie</h2>
+        <div class="detail-gallery-grid">
+            @for (image of images; track image.src) {
+            <a [href]="image.src" target="_blank" rel="noopener" class="detail-capture glass-frame">
+                <img [ngSrc]="image.src" fill [alt]="image.alt" class="object-cover" />
+            </a>
+            }
+        </div>
+    </section>
+    }
+</ng-template>
+
+@if (projectState$ | async; as state) {
+@if (state.project; as project) {
+@if (isMobile()) {
+<div class="reel-stage detail-stage">
+    <div class="reel-backdrop" [style.background-image]="'url(' + project.video.posterVertical + ')'"></div>
+    <!-- Tapping is a shortcut: the pause button is the accessible route -->
+    <video #reel class="reel-video" playsinline loop preload="metadata" [src]="project.video.vertical"
+        [poster]="project.video.posterVertical" [attr.aria-label]="'Vidéo de présentation — ' + project.title"
+        (click)="player.tapReel()" (play)="player.onPlayState($event)" (pause)="player.onPlayState($event)"></video>
+</div>
+
+<div class="detail-bar">
+    <a routerLink="/" class="detail-bar-back glass-media" aria-label="Retour à l'accueil">
+        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+    </a>
+    <app-reel-controls></app-reel-controls>
+</div>
+
+<main class="detail-sheet glass-media">
+    <h1 class="detail-title">{{ project.title }}</h1>
+    <p class="detail-description">{{ project.description }}</p>
+    <ng-container [ngTemplateOutlet]="links" [ngTemplateOutletContext]="{ $implicit: project }"></ng-container>
+    <ng-container [ngTemplateOutlet]="stack" [ngTemplateOutletContext]="{ $implicit: project }"></ng-container>
+    <ng-container [ngTemplateOutlet]="story" [ngTemplateOutletContext]="{ $implicit: project }"></ng-container>
+    <ng-container [ngTemplateOutlet]="lists" [ngTemplateOutletContext]="{ $implicit: project }"></ng-container>
+    <ng-container [ngTemplateOutlet]="gallery" [ngTemplateOutletContext]="{ $implicit: state.gallery }"></ng-container>
+</main>
+} @else {
+<div class="min-h-screen px-4 py-4 md:px-6 md:py-6">
+    <main class="detail-layout">
+        <a routerLink="/" class="detail-back">← Retour à l'accueil</a>
+
+        <!-- Title tile: links sit top-right from md, under the text below it -->
+        <header class="detail-header glass">
+            <div class="detail-intro">
+                <h1 class="detail-title">{{ project.title }}</h1>
+                <p class="detail-description">{{ project.description }}</p>
+            </div>
+            <ng-container [ngTemplateOutlet]="links" [ngTemplateOutletContext]="{ $implicit: project }"></ng-container>
+        </header>
+
+        <div class="detail-video glass-frame">
+            <video [src]="project.video.landscape" [poster]="project.video.posterLandscape" controls playsinline
+                preload="metadata" [attr.aria-label]="'Vidéo de présentation — ' + project.title"></video>
+        </div>
+
+        <div class="detail-grid">
+            <div class="detail-column">
+                <ng-container [ngTemplateOutlet]="story" [ngTemplateOutletContext]="{ $implicit: project }"></ng-container>
+            </div>
+            <div class="detail-column">
+                <ng-container [ngTemplateOutlet]="stack" [ngTemplateOutletContext]="{ $implicit: project }"></ng-container>
+                <ng-container [ngTemplateOutlet]="lists" [ngTemplateOutletContext]="{ $implicit: project }"></ng-container>
+            </div>
+        </div>
+
+        <ng-container [ngTemplateOutlet]="gallery" [ngTemplateOutletContext]="{ $implicit: state.gallery }"></ng-container>
+    </main>
+</div>
+}
+} @else {
+<div class="flex items-center justify-center min-h-screen px-4">
+    @if (state.isLoading) {
+    <p class="text-ink text-lg">Chargement du projet...</p>
+    } @else {
+    <p class="text-ink font-bold text-lg">{{ state.error }}</p>
     }
 </div>
+}
+}

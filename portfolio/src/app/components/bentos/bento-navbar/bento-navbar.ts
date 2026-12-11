@@ -19,4 +19,6 @@ export interface NavItem {
 export class BentoNavbar {
   readonly title = input('My Portfolio');
   readonly navItems = input<NavItem[]>([]);
+  /** Sits on a photo or a video instead of the yellow page. */
+  readonly overMedia = input(false);
 }

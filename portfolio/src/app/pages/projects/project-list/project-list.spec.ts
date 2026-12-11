@@ -5,6 +5,8 @@ import { Observable, Subject, of, throwError } from 'rxjs';
 import { ProjectList } from './project-list';
 import { Project, ProjectService } from '../../../services/projects/project';
 import { makeProject } from '../../../../testing/project-fixture';
+import { stubMatchMedia } from '../../../../testing/media-stubs';
+import { MOBILE_QUERY } from '../../../utils/is-mobile';
 
 const PROJECTS: Project[] = [
   makeProject({
@@ -39,6 +41,19 @@ function setup(projects$: Observable<Project[]> = of(PROJECTS)) {
 }
 
 describe('ProjectList', () => {
+  beforeEach(() => stubMatchMedia(() => false));
+
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('shows vertical posters with a glass caption on mobile', () => {
+    stubMatchMedia((query) => query === MOBILE_QUERY);
+    const fixture = setup();
+    const card = fixture.nativeElement.querySelector('a.project-card');
+    expect(card.querySelector('img').getAttribute('src')).toMatch(/vertical\.webp$/);
+    expect(card.querySelector('.project-info').classList).toContain('glass-media');
+    expect(card.classList).not.toContain('glass');
+  });
+
   it('renders one linked card per project', () => {
     const fixture = setup();
     const cards = fixture.nativeElement.querySelectorAll('a.project-card');
