@@ -52,8 +52,8 @@ export class VideoSeo {
     this.meta.updateTag({ name: 'twitter:image', content: url });
   }
 
-  /** Without this, every project page would declare itself a duplicate of the landing page. */
-  private setPageUrl(url: string): void {
+  /** Without this, every page would declare itself a duplicate of the landing page. */
+  setPageUrl(url: string): void {
     let canonical = this.document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!canonical) {
       canonical = this.document.createElement('link');
