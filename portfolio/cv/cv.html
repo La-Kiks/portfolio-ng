@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+  <meta charset="utf-8">
+  <title>CV - Kilian Audroin, développeur full-stack</title>
+  <style>
+    @font-face {
+      font-family: 'Bricolage Grotesque';
+      src: url('../public/fonts/BricolageGrotesque/bricolage-grotesque-latin-opsz-normal.woff2') format('woff2');
+      font-weight: 200 800;
+    }
+
+    @page {
+      size: A4;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      width: 210mm;
+      height: 297mm;
+      overflow: hidden;
+      font: 400 9.4pt/1.4 'Bricolage Grotesque', sans-serif;
+      color: #1a1712;
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      gap: 8mm;
+      padding: 9mm 14mm;
+      background: #ffd84d;
+    }
+
+    .photo {
+      flex: none;
+      width: 35mm;
+      height: 35mm;
+      overflow: hidden;
+      border-radius: 6mm;
+    }
+
+    /* Closer on the face */
+    .photo img {
+      display: block;
+      width: 160%;
+      margin: -1mm 0 0 -36%;
+    }
+
+    h1 {
+      font-size: 29pt;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.015em;
+    }
+
+    .role {
+      margin-top: 1.2mm;
+      font-size: 14pt;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .profile {
+      margin-top: 3mm;
+      max-width: 118mm;
+      font-size: 10pt;
+    }
+
+    .columns {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 52mm;
+      gap: 11mm;
+      padding: 7mm 14mm 0;
+    }
+
+    section+section {
+      margin-top: 5mm;
+    }
+
+    h2 {
+      margin-bottom: 2mm;
+      font-size: 13.5pt;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    h3 {
+      font-size: 10.5pt;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    article+article {
+      margin-top: 3mm;
+    }
+
+    .title {
+      display: flex;
+      justify-content: space-between;
+      gap: 4mm;
+    }
+
+    .when {
+      white-space: nowrap;
+      font-weight: 600;
+    }
+
+    ul {
+      padding-left: 4mm;
+    }
+
+    li+li {
+      margin-top: 0.6mm;
+    }
+
+    li::marker {
+      color: #d99a00;
+    }
+
+    .plain,
+    .chips {
+      padding: 0;
+      list-style: none;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.4mm;
+    }
+
+    .chips li {
+      margin: 0;
+      padding: 0.4mm 2.6mm;
+      border-radius: 99mm;
+      background: #fff0b8;
+      font-weight: 600;
+    }
+
+    .chips .main {
+      background: #1a1712;
+      color: #ffd84d;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Still to fill in: scripts/build-cv.mjs won't publish the CV while one remains */
+    mark {
+      background: #ffb3b3;
+      color: inherit;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="photo"><img src="photo.png" alt=""></div>
+    <div>
+      <h1>Kilian Audroin</h1>
+      <p class="role">Développeur full-stack</p>
+      <p class="profile">Ancien coach esport, double champion de France. Je développe surtout en WinDev et en
+        .NET/Angular, et je travaille aussi en Symfony/PHP.</p>
+    </div>
+  </header>
+
+  <div class="columns">
+    <main>
+      <section>
+        <h2>Développement</h2>
+        <article>
+          <div class="title">
+            <h3>Développeur en alternance, Partenaires Sociaux</h3>
+            <span class="when">Depuis août 2026</span>
+          </div>
+          <p>Éditeur d'un logiciel de gestion de paie, Rodange (Luxembourg)</p>
+          <ul>
+            <li>Participation au développement de nouveaux modules en WinDev, dont l'import de salariés et de sociétés
+              depuis un modèle Excel.</li>
+            <li>Corrections et nouvelles fonctionnalités à la demande des clients.</li>
+          </ul>
+        </article>
+        <article>
+          <div class="title">
+            <h3>Développeur web freelance</h3><span class="when">Depuis 2023</span>
+          </div>
+          <ul>
+            <li><b>Sport Challenge Police 54.</b> Site d'inscription créé de zéro : API .NET, interface Angular,
+              paiement Stripe et espace d'administration.</li>
+            <li><b>Antibug Solutions.</b> Optimisation d'un projet Symfony : plus de 300 requêtes SQL N+1 corrigées,
+              un chargement passé de plus de 10&nbsp;s à 300&nbsp;ms, et de nouveaux filtres.</li>
+          </ul>
+        </article>
+        <article>
+          <div class="title">
+            <h3>Projets personnels</h3>
+          </div>
+          <ul>
+            <li><b>PS5Kitsune.</b> Application de bureau pour Windows et Linux, en C#/.NET.</li>
+            <li><b>pr-description.</b> Plugin Claude Code qui rédige les descriptions de PR.</li>
+            <li><b>Suivi de cooldowns.</b> Site communautaire en Symfony 7 et SQLite, relié à l'API Riot.</li>
+          </ul>
+        </article>
+      </section>
+
+      <section>
+        <h2>Coaching esport</h2>
+        <p>En 2022, mon équipe remporte deux fois le championnat de France de League of Legends (LFL) et termine
+          deuxième du tournoi européen (EMEA).</p>
+        <article style="margin-top: 2.5mm">
+          <div class="title">
+            <h3>Chef de projet et coach, Solary</h3><span class="when">2022–2023</span>
+          </div>
+          <ul>
+            <li>Gestion d'une équipe professionnelle engagée en ligue française.</li>
+          </ul>
+        </article>
+        <article>
+          <div class="title">
+            <h3>Chef de projet et superviseur, LDLC et Tony Parker Adéquat Academy</h3><span
+              class="when">2019–2022</span>
+          </div>
+          <ul>
+            <li>Pilotage d'un programme qui mène des lycéens jusqu'au bac tout en pratiquant l'esport.</li>
+            <li>Supervision d'une équipe professionnelle en partenariat avec l'Olympique Lyonnais.</li>
+          </ul>
+        </article>
+      </section>
+      <section>
+        <h2>Formation</h2>
+        <article>
+          <div class="title">
+            <h3>Concepteur et développeur d'applications full-stack</h3><span class="when">En cours</span>
+          </div>
+          <p>MEWO, Metz, certification RNCP de niveau bac+3, équivalent licence</p>
+        </article>
+        <article>
+          <div class="title">
+            <h3>Développeur web</h3><span class="when">Mai 2026</span>
+          </div>
+          <p>OpenClassrooms, certification RNCP de niveau bac+2</p>
+        </article>
+        <article>
+          <div class="title">
+            <h3>Qualité et logistique</h3><span class="when">2014</span>
+          </div>
+          <p>Université Côte d'Azur</p>
+        </article>
+        <article>
+          <div class="title">
+            <h3>Baccalauréat scientifique</h3><span class="when">2011</span>
+          </div>
+          <p>Institut Mont-Saint-Jean</p>
+        </article>
+      </section>
+    </main>
+
+    <aside>
+      <section>
+        <h2>Contact</h2>
+        <ul class="plain">
+          <li><a href="mailto:kilian.audroin@gmail.com">kilian.audroin@gmail.com</a></li>
+          <li>Nancy (54)</li>
+          <li><a href="https://kilian-au.fr/portfolio/">kilian-au.fr/portfolio</a></li>
+          <li><a href="https://github.com/La-Kiks">github.com/La-Kiks</a></li>
+          <li><a href="https://www.linkedin.com/in/kilian-audroin/">linkedin.com/in/kilian-audroin</a></li>
+        </ul>
+      </section>
+      <!-- For each job posting: put class="main" on the technologies it asks for -->
+      <section>
+        <h2>Technologies</h2>
+        <ul class="chips">
+          <li class="main">WinDev</li>
+          <li class="main">.NET</li>
+          <li class="main">Angular</li>
+          <li>C#</li>
+          <li>TypeScript</li>
+          <li>Symfony</li>
+          <li>PHP</li>
+          <li>SQL</li>
+          <li>Docker</li>
+          <li>Git</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Langues</h2>
+        <p>Français : langue maternelle<br>Anglais : bilingue</p>
+      </section>
+      <section>
+        <h2>Points forts</h2>
+        <p>Gestion d'équipe et de projet, autonomie, polyvalence, curiosité, rigueur, bonne humeur</p>
+      </section>
+      <section>
+        <h2>Loisirs</h2>
+        <p>Natation et water-polo (plus de 10 ans), plongée (niveau 2), jeux vidéo, moto</p>
+      </section>
+    </aside>
+  </div>
+</body>
+
+</html>
