@@ -5,7 +5,7 @@ Stack: Angular 21 (standalone, signals, OnPush), Tailwind CSS v4, Vitest. Front-
 
 ### Issue tracker
 
-GitHub Issues via the `gh` CLI. See `docs/agents/issue-tracker.md`.
+GitHub Issues via the `gh` CLI; specs live in `docs/specs/`. See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 

@@ -1,6 +1,8 @@
 # Issue tracker: GitHub
 
-Issues and specs for this repo live as GitHub issues. Use the `gh` CLI for all operations.
+Issues for this repo live as GitHub issues. Use the `gh` CLI for all operations.
+
+Specs live in the repo, as `docs/specs/YYYY-MM-DD-<name>.md`. Commit them; do not post them as issues.
 
 ## Conventions
 
@@ -28,7 +30,7 @@ GitHub shares one number space across issues and PRs, so a bare `#42` may be eit
 
 ## When a skill says "publish to the issue tracker"
 
-Create a GitHub issue.
+Create a GitHub issue. A spec is the exception: write it to `docs/specs/`.
 
 ## When a skill says "fetch the relevant ticket"
 
